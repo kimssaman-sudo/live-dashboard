@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>리브셀렉 육아 공구 소싱</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-2: #F2EFE9;
+    --ink: #1D1C1A;
+    --ink-2: #5E5B55;
+    --ink-3: #8F8A82;
+    --line: #E6E1D8;
+    --accent: #D45836;
+    --accent-soft: #FCEEE9;
+    --sage: #3D6B58;
+    --sage-soft: #E8F2ED;
+    --amber: #B6761B;
+    --amber-soft: #FDF3E2;
+    --shadow: 0 2px 10px rgba(29, 28, 26, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141311;
+      --surface: #1E1C19;
+      --surface-2: #282521;
+      --ink: #F2EFE9;
+      --ink-2: #B8B2A8;
+      --ink-3: #7D776E;
+      --line: #312E29;
+      --accent: #EE7553;
+      --accent-soft: rgba(238, 117, 83, 0.16);
+      --sage: #6EB094;
+      --sage-soft: rgba(110, 176, 148, 0.16);
+      --amber: #E5A94C;
+      --amber-soft: rgba(229, 169, 76, 0.16);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .top-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .count-pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  /* Stats & Filter bar */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 12px 0 10px;
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .tab-btn.pick-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .search-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 980px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease;
+    min-width: 0;
+  }
+  .card.picked {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(212, 88, 54, 0.12);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .badge.hot {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .badge.live {
+    background: var(--sage-soft);
+    color: var(--sage);
+  }
+
+  .pick-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card.picked .pick-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+  .maker {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-top: -4px;
+  }
+  .desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .point-box {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .point-box strong {
+    color: var(--accent);
+    margin-right: 4px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 11.5px;
+    word-break: break-all;
+  }
+  .contact-chip.muted {
+    color: var(--ink-3);
+    font-family: inherit;
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .status-select {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .status-select[data-status="contacted"] {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-color: transparent;
+  }
+  .status-select[data-status="done"] {
+    background: var(--sage-soft);
+    color: var(--sage);
+    border-color: transparent;
+  }
+  .wadiz-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--sage);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--sage-soft);
+    white-space: nowrap;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--ink-3);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+
+  /* Bottom Floating Action Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+  }
+  .bottom-info {
+    font-size: 13px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .bottom-info strong {
+    color: var(--accent);
+    font-family: "JetBrains Mono", monospace;
+  }
+  button.cta-link { border: 0; font-family: inherit; cursor: pointer; }
+  #copyMailsBtn:disabled { opacity: 0.45; cursor: default; }
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top-head">
+    <div class="brand-row">
+      <span class="eyebrow">LIVESELEK · WADIZ SOURCING</span>
+      <span class="count-pill" id="summaryPill">총 16개 · 찜 0개</span>
+    </div>
+    <h1>와디즈 론칭 육아템 소싱 보드</h1>
+    <p class="subtitle">가습기·히터·건강식품 제외 · 찜한 브랜드의 메일 주소는 하단 버튼으로 한 번에 복사할 수 있습니다.</p>
+  </header>
+
+  <div class="controls">
+    <div class="tabs" id="catTabs">
+      <button class="tab-btn active" data-cat="all">전체 (16)</button>
+      <button class="tab-btn pick-tab" data-cat="picked">★ 찜한 후보 (<span id="pickCountTab">0</span>)</button>
+      <button class="tab-btn" data-cat="케어·위생">케어·위생</button>
+      <button class="tab-btn" data-cat="수면·안전">수면·안전</button>
+      <button class="tab-btn" data-cat="외출·가방">외출·가방</button>
+      <button class="tab-btn" data-cat="놀이·교구">놀이·교구</button>
+      <button class="tab-btn" data-cat="리빙·매트">리빙·매트</button>
+      <button class="tab-btn" data-cat="주방·세정">주방·세정</button>
+    </div>
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="제품명, 브랜드, 키워드 검색 (예: 콧물, 유모차, 매트)">
+    </div>
+  </div>
+
+  <main class="grid" id="cardGrid">
+    <article class="card" data-id="antomignon" data-cat="케어·위생" data-search="앙또미뇽 무선 경량 콧물흡입기 (주)제이숲 케어·위생 720g 무선 BLDC 저소음 선론칭">
+      <div class="card-top">
+        <div class="badges"><span class="badge">케어·위생</span><span class="badge hot">추천 픽 ★</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="antomignon">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">앙또미뇽 무선 경량 콧물흡입기</h2>
+      <div class="maker">(주)제이숲 · 국내 생산</div>
+      <p class="desc">720g 무선·BLDC 저소음(-10.6kPa, 9단계)·상단 캐릭터 피규어로 아이 거부감을 줄인 와디즈 선론칭 제품.</p>
+      <div class="point-box"><strong>릴스</strong>아이가 무서워하지 않고 직접 들고 코 대는 모습 + 무선 흡입력 시연</div>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:antomignon@antomignon.com">✉️ antomignon@antomignon.com</a>
+        <a class="contact-chip" href="tel:031-845-5999">📞 031-845-5999</a>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="antomignon" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.antomignon.com/shop/shopdetail.html?branduid=12250243">공식몰 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="mommyloom" data-cat="수면·안전" data-search="마미룸 돔형 아기 침대가드 V3 방한 지붕 수면·안전 360도 텐트형 낙상 끼임 차단">
+      <div class="card-top">
+        <div class="badges"><span class="badge">수면·안전</span><span class="badge hot">2억+ 펀딩</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="mommyloom">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">마미룸 돔형 아기 침대가드 V3 (방한 지붕)</h2>
+      <div class="maker">마미룸</div>
+      <p class="desc">360도 텐트형 돔 구조와 외부 잠금 지퍼로 낙상·끼임 차단. 성인 침대에 5분 설치 가능하며 겨울 방한 지붕 옵션 보유.</p>
+      <div class="point-box"><strong>릴스</strong>안쪽에서 지퍼 안 열리는 시연 + 5분 설치 타임랩스</div>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:pm@shints.com">✉️ pm@shints.com</a>
+        <a class="contact-chip" href="tel:070-4006-4806">📞 070-4006-4806</a>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="mommyloom" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/380370">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="mikahug" data-cat="외출·가방" data-search="미카스튜디오 허그슬링백 V.2 외출·가방 슬링백 힙시트 육아 가방">
+      <div class="card-top">
+        <div class="badges"><span class="badge">외출·가방</span><span class="badge live">12/11 펀딩중</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="mikahug">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">미카스튜디오 허그슬링백 V.2</h2>
+      <div class="maker">미카스튜디오</div>
+      <p class="desc">평소엔 가벼운 슬링백, 아이가 안아달라 할 땐 힙시트로 바로 변형되는 육아 가방. 3중 안전 잠금 적용.</p>
+      <div class="point-box"><strong>릴스</strong>3초 만에 슬링백→힙시트 변신 컷, 아빠도 메기 좋은 룩</div>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:admin@mikastudio.kr">✉️ admin@mikastudio.kr</a>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="mikahug" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/429918">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="mikaov" data-cat="외출·가방" data-search="미카스튜디오 초경량 오브백 기저귀가방 외출·가방 550g 보냉백">
+      <div class="card-top">
+        <div class="badges"><span class="badge">외출·가방</span><span class="badge hot">누적 55억</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="mikaov">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">미카스튜디오 초경량 오브백 (기저귀가방)</h2>
+      <div class="maker">미카스튜디오</div>
+      <p class="desc">550g 초경량에 하루 외출 짐이 다 들어가는 대용량. 외출 시 작은 쓰레기 넣는 전용 포켓과 보냉백 세트 구성.</p>
+      <div class="point-box"><strong>릴스</strong>기저귀·보냉백·물티슈 '이만큼 다 들어갑니다' 패킹 영상</div>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:admin@mikastudio.kr">✉️ admin@mikastudio.kr</a>
+        <a class="contact-chip" href="tel:070-8983-4164">📞 070-8983-4164</a>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="mikaov" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/381560">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="noriter" data-cat="놀이·교구" data-search="노리터보드 NEW 하로 미니 플레이 테이블 놀이·교구 자석보드 책상 의자 예비초등">
+      <div class="card-top">
+        <div class="badges"><span class="badge">놀이·교구</span><span class="badge">2026 론칭</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="noriter">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">노리터보드 NEW 하로 미니 플레이 테이블</h2>
+      <div class="maker">노리터보드</div>
+      <p class="desc">27만 부모가 검증한 자석보드 기반 어린이 놀이·학습 테이블+의자 세트. 유아~예비초등 책상 수요에 적중.</p>
+      <div class="point-box"><strong>릴스</strong>자석교구 붙이고 그림 그리는 비포·애프터 책상 세팅</div>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:noriterboard@gmail.com">✉️ noriterboard@gmail.com</a>
+        <a class="contact-chip" href="tel:1544-2225">📞 1544-2225</a>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="noriter" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/392566">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="drpong" data-cat="주방·세정" data-search="피스하나 닥터퐁 헹굼 전용 항균 수세미 주방·세정 젖병 식기 연마제 잔여세제">
+      <div class="card-top">
+        <div class="badges"><span class="badge">주방·세정</span><span class="badge hot">2억+ 앵콜</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="drpong">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">피스하나 닥터퐁 헹굼 전용 항균 수세미</h2>
+      <div class="maker">피스하나 주식회사</div>
+      <p class="desc">거품 설거지·식세기 후 물로만 헹굴 때 쓰는 고밀도 헹굼 수세미. 아기 젖병·식기 잔여세제·연마제 제거, 8천원대 소모품.</p>
+      <div class="point-box"><strong>릴스</strong>식기 연마제·잔여세제 닦여 나오는 직관적 테스트 컷</div>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:oops1oops@naver.com">✉️ oops1oops@naver.com</a>
+        <a class="contact-chip" href="tel:010-5571-3611">📞 010-5571-3611</a>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="drpong" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/425904">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="dudustory" data-cat="수면·안전" data-search="두두스토리 NEW 그림자극장 무빙 미피 한정판 수면·안전 수면교육 육퇴">
+      <div class="card-top">
+        <div class="badges"><span class="badge">수면·안전</span><span class="badge hot">20만 선택</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="dudustory">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">두두스토리 NEW 그림자극장 무빙 (미피 한정판)</h2>
+      <div class="maker">주식회사 두두스토리</div>
+      <p class="desc">아이 수면 루틴과 잠자리 독서를 돕는 국민 수면교육템의 2027 신형·미피 콜라보 버전. 미디어 대체 육아템으로 인기.</p>
+      <div class="point-box"><strong>릴스</strong>불 끄고 천장에 쏘는 수면 루틴 감성 컷 (빠른 육퇴 키워드)</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="dudustory" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/423190">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="duamoa" data-cat="외출·가방" data-search="뚜아모아 상하 분리형 듀오백 기저귀가방 외출·가방 보냉 이유식">
+      <div class="card-top">
+        <div class="badges"><span class="badge">외출·가방</span><span class="badge">특허 구조</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="duamoa">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">뚜아모아 상하 분리형 듀오백 기저귀가방</h2>
+      <div class="maker">뚜아모아</div>
+      <p class="desc">상·하부가 분리되어 필요한 부분만 따로 떼어 쓸 수 있는 특허 구조. 하단 보냉 기능으로 이유식·간식 보관에 용이.</p>
+      <div class="point-box"><strong>릴스</strong>가방 하나가 둘로 분리되는 컷 + 보냉칸 활용 예시</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="duamoa" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/422010">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="bomdal" data-cat="외출·가방" data-search="봄달 7가지 기능 올인원 블랭킷 외출·가방 아기이불 워머 수유가리개">
+      <div class="card-top">
+        <div class="badges"><span class="badge">외출·가방</span><span class="badge">장관상 금상</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="bomdal">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">봄달 7가지 기능 올인원 블랭킷</h2>
+      <div class="maker">봄달</div>
+      <p class="desc">아기이불·아기띠 워머·수유가리개 등 7가지 기능을 하나로 통합한 사계절 외출 필수템.</p>
+      <div class="point-box"><strong>릴스</strong>외출할 때 이거 딱 1장 챙기는 7가지 활용법 쇼츠</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="bomdal" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/400875">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="hattung" data-cat="놀이·교구" data-search="하뚱 세이하우스 사이언스 입체 과학 병풍 놀이·교구 처음교육 서울대">
+      <div class="card-top">
+        <div class="badges"><span class="badge">놀이·교구</span><span class="badge hot">누적 13억+</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="hattung">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">하뚱 세이하우스 사이언스 (입체 과학 병풍)</h2>
+      <div class="maker">하뚱 (처음교육)</div>
+      <p class="desc">아기병풍 1위 하뚱의 서울대 의학팀 협업 입체 과학 교구. 0~6세용으로 단종 후 재출시 요청이 폭주한 스테디셀러.</p>
+      <div class="point-box"><strong>릴스</strong>세워두는 입체 병풍에 아이가 만지고 말하는 놀이 컷</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="hattung" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/398368">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="birdit" data-cat="놀이·교구" data-search="버딧 아이 주인공 맞춤형 동화책 놀이북 놀이·교구 커스텀 교구">
+      <div class="card-top">
+        <div class="badges"><span class="badge">놀이·교구</span><span class="badge">커스텀 교구</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="birdit">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">버딧 아이 주인공 맞춤형 동화책 '놀이북'</h2>
+      <div class="maker">버딧</div>
+      <p class="desc">우리 아이 이름과 모습을 반영한 개인화 동화책 + 카드 복습·단어 게임 통합 학습 세트.</p>
+      <div class="point-box"><strong>릴스</strong>책 속에 자기 이름·얼굴 나온 걸 보고 신기해하는 아이 반응</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="birdit" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/416179">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="moadoux" data-cat="리빙·매트" data-search="모아두 리틀그리드 800 TPU 퍼즐매트 리빙·매트 층간소음 논슬립 거실 매트">
+      <div class="card-top">
+        <div class="badges"><span class="badge">리빙·매트</span><span class="badge">800mm 대형</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="moadoux">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">모아두 리틀그리드 800 TPU 퍼즐매트</h2>
+      <div class="maker">moa doux (모아두)</div>
+      <p class="desc">틈새와 먼지 끼임을 줄인 800mm 대형 논슬립 층간소음 퍼즐매트. 셀프 시공이 쉬워 이사·신학기 거실 매트 수요 공략.</p>
+      <div class="point-box"><strong>릴스</strong>일반 500/600 매트 대비 틈새 적은 비포·애프터 비교</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="moadoux" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detailPost/414481/news/609675">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="chefwinn" data-cat="주방·세정" data-search="쉐프윈 5in1 올인원 이유식 냄비 스마트쿠커 주방·세정 제이디코프 동원금속 스텐">
+      <div class="card-top">
+        <div class="badges"><span class="badge">주방·세정</span><span class="badge">동원금속 제조</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="chefwinn">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">쉐프윈 5in1 올인원 이유식 냄비 (스마트쿠커)</h2>
+      <div class="maker">제이디코프 · 동원금속</div>
+      <p class="desc">글로벌 명품 주방 OEM 제조사 동원금속의 304·316 스텐 냄비. 찜·죽·국·볶음 5in1으로 이유식 이후 가족 요리로 계속 사용.</p>
+      <div class="point-box"><strong>릴스</strong>냄비 하나로 채소 찜→죽→성인 요리까지 1분 전환 컷</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="chefwinn" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/398864">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="lsbottle" data-cat="주방·세정" data-search="미세플라스틱 0% 독일 젖병 세정 듀오 엘에스 인터네셔널 주방·세정 유기농">
+      <div class="card-top">
+        <div class="badges"><span class="badge">주방·세정</span><span class="badge">독일 유기농</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="lsbottle">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">미세플라스틱 0% 독일 젖병 세정 듀오</h2>
+      <div class="maker">엘에스 인터네셔널</div>
+      <p class="desc">독일 eco garantie 인증 100% 천연·유기농 원료 젖병 세정제 세트. 성분 까다로운 영유아 맘 타깃 소모품.</p>
+      <div class="point-box"><strong>릴스</strong>미세플라스틱·잔류 걱정 없는 안심 세정 소구</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="lsbottle" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/wcomingsoon/rwd/412102">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="suavinex" data-cat="케어·위생" data-search="스와비넥스 올실리콘 버터플라이 쪽쪽이 (주)비앤씨컴퍼니 케어·위생 스페인">
+      <div class="card-top">
+        <div class="badges"><span class="badge">케어·위생</span><span class="badge">스페인 No.1</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="suavinex">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">스와비넥스 올실리콘 버터플라이 쪽쪽이</h2>
+      <div class="maker">(주)비앤씨컴퍼니</div>
+      <p class="desc">45년 전통 스페인 브랜드, 먼지가 안 묻는 올실리콘(KC 인증) 와디즈 단독 선공개 모델.</p>
+      <div class="point-box"><strong>릴스</strong>먼지 테스트 비교 + 파스텔톤 감성 육아템 컷</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="suavinex" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.io/web/campaign/detail/370253">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-id="beodle" data-cat="케어·위생" data-search="버들 LED 스마트 온도계 스푼 (주)버들 케어·위생 이유식 온도 측정">
+      <div class="card-top">
+        <div class="badges"><span class="badge">케어·위생</span><span class="badge">알림 1천+</span></div>
+        <button type="button" class="pick-btn" data-action="pick" data-id="beodle">☆ 찜하기</button>
+      </div>
+      <h2 class="card-title">버들 LED 스마트 온도계 스푼</h2>
+      <div class="maker">(주)버들</div>
+      <p class="desc">1초에 300회 정밀 측정해 이유식 온도를 숫자로 바로 보여주는 분리 세척형 스푼.</p>
+      <div class="point-box"><strong>릴스</strong>손등 테스트 대신 숫자로 딱 뜨는 이유식 온도 측정 컷</div>
+      <div class="contact-row">
+        <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
+      </div>
+      <div class="card-foot">
+        <select class="status-select" data-action="status" data-id="beodle" data-status="todo">
+          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
+        </select>
+        <a class="wadiz-link" href="https://www.wadiz.kr/funding/290005/news/417400">와디즈 보기 ↗</a>
+      </div>
+    </article>
+
+    <div class="empty" id="emptyMsg" style="display:none;">조건에 맞는 제품이 없어요.</div>
+  </main>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-info">찜한 후보 <strong id="bottomPickCount">0</strong>곳</div>
+  <button type="button" id="copyMailsBtn" class="cta-link">찜한 브랜드 메일 주소 복사</button>
+</div>
+
+<script>
+const cards = Array.from(document.querySelectorAll("#cardGrid .card"));
+const totalCount = cards.length;
+let currentCat = "all";
+let searchQuery = "";
+
+function isPicked(id) {
+  return localStorage.getItem("liveselek_pick_" + id) === "1";
+}
+function setPicked(id, val) {
+  if (val) localStorage.setItem("liveselek_pick_" + id, "1");
+  else localStorage.removeItem("liveselek_pick_" + id);
+}
+function getStatus(id) {
+  return localStorage.getItem("liveselek_status_" + id) || "todo";
+}
+function setStatus(id, val) {
+  localStorage.setItem("liveselek_status_" + id, val);
+}
+
+function updateCounts() {
+  const pickedCount = cards.filter(c => isPicked(c.dataset.id)).length;
+  document.getElementById("summaryPill").textContent = `총 ${totalCount}개 · 찜 ${pickedCount}개`;
+  document.getElementById("pickCountTab").textContent = pickedCount;
+  document.getElementById("bottomPickCount").textContent = pickedCount;
+}
+
+function syncCards() {
+  const q = searchQuery.trim().toLowerCase();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const id = card.dataset.id;
+    const cat = card.dataset.cat;
+    const picked = isPicked(id);
+    const status = getStatus(id);
+
+    card.classList.toggle("picked", picked);
+    const pickBtn = card.querySelector("[data-action='pick']");
+    if (pickBtn) pickBtn.textContent = picked ? "★ 찜함" : "☆ 찜하기";
+
+    const sel = card.querySelector("[data-action='status']");
+    if (sel) {
+      sel.value = status;
+      sel.dataset.status = status;
+    }
+
+    let show = true;
+    if (currentCat === "picked" && !picked) show = false;
+    else if (currentCat !== "all" && currentCat !== "picked" && cat !== currentCat) show = false;
+    if (show && q && !card.dataset.search.toLowerCase().includes(q)) show = false;
+
+    card.style.display = show ? "" : "none";
+    if (show) visibleCount++;
+  });
+
+  document.getElementById("emptyMsg").style.display = visibleCount === 0 ? "" : "none";
+  updateCounts();
+}
+
+document.getElementById("catTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentCat = btn.dataset.cat;
+  syncCards();
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  syncCards();
+});
+
+document.getElementById("cardGrid").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action='pick']");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  setPicked(id, !isPicked(id));
+  syncCards();
+});
+
+document.getElementById("cardGrid").addEventListener("change", (e) => {
+  const sel = e.target.closest("[data-action='status']");
+  if (!sel) return;
+  const id = sel.dataset.id;
+  setStatus(id, sel.value);
+  sel.dataset.status = sel.value;
+});
+
+// 찜한 브랜드 메일 주소 모아 복사 (일반 브라우저 동작)
+const copyBtn = document.getElementById("copyMailsBtn");
+function pickedMailLines() {
+  return cards.filter(c => isPicked(c.dataset.id)).map(c => {
+    const title = c.querySelector(".card-title").textContent.trim();
+    const mail = c.querySelector('a[href^="mailto:"]');
+    return mail ? `${title}\t${mail.getAttribute("href").replace("mailto:", "")}` : null;
+  }).filter(Boolean);
+}
+function flashBtn(text) {
+  if (!copyBtn) return;
+  const label = copyBtn.textContent;
+  copyBtn.textContent = text;
+  setTimeout(() => { copyBtn.textContent = label; }, 1600);
+}
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const lines = pickedMailLines();
+    if (lines.length === 0) { flashBtn("찜한 후보가 없어요"); return; }
+    const text = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      flashBtn(`${lines.length}곳 복사됨`);
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      flashBtn(`${lines.length}곳 복사됨`);
+    }
+  });
+}
+
+syncCards();
+</script>
+</body>
+</html>
