@@ -313,26 +313,57 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .status-select {
+  .card-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .drop-btn {
     border: 1px solid var(--line);
     background: var(--surface);
-    color: var(--ink);
+    color: var(--ink-3);
     font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
-    padding: 5px 8px;
-    border-radius: 8px;
+    font-weight: 700;
+    line-height: 1;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 999px;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
   }
-  .status-select[data-status="contacted"] {
-    background: var(--amber-soft);
-    color: var(--amber);
-    border-color: transparent;
+  .drop-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
-  .status-select[data-status="done"] {
-    background: var(--sage-soft);
+  .drop-btn.restore {
+    width: auto;
+    padding: 0 10px;
     color: var(--sage);
-    border-color: transparent;
+    border-color: var(--sage);
+    background: var(--sage-soft);
+    white-space: nowrap;
+  }
+  .card.dropped {
+    opacity: 0.75;
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .tab-btn.drop-tab.active {
+    background: var(--ink-2);
+    border-color: var(--ink-2);
+    color: var(--bg);
+  }
+  .tab-btn.drop-tab.has-drop:not(.active) {
+    color: var(--accent);
+    border-color: var(--accent-soft);
+    background: var(--accent-soft);
   }
   .wadiz-link {
     display: inline-flex;
@@ -496,16 +527,17 @@
   <header class="top-head">
     <div class="brand-row">
       <span class="eyebrow">LIVESELEK · WADIZ SOURCING</span>
-      <span class="count-pill" id="summaryPill">총 16개 · 찜 0개</span>
+      <span class="count-pill" id="summaryPill">남은 16 · 찜 0 · 드랍 0</span>
     </div>
     <h1>와디즈 론칭 육아템 소싱 보드</h1>
-    <p class="subtitle">가습기·히터·건강식품 제외 · 카드를 찜하면 맨 앞으로 올라오고, 메일 주소는 눌러서 복사할 수 있습니다.</p>
+    <p class="subtitle">가습기·히터·건강식품 제외 · <strong>찜하면 '제조사에 연락함' 표시</strong>로 맨 앞으로 올라옵니다. ✕를 누르면 <b>드랍 제품</b>으로 빠지고, 그 탭에서 되돌릴 수 있어요.</p>
   </header>
 
   <div class="controls">
     <div class="tabs" id="catTabs">
-      <button class="tab-btn active" data-cat="all">전체 (16)</button>
-      <button class="tab-btn pick-tab" data-cat="picked">★ 찜한 후보 (<span id="pickCountTab">0</span>)</button>
+      <button class="tab-btn active" data-cat="all">전체 (<span id="allCountTab">16</span>)</button>
+      <button class="tab-btn pick-tab" data-cat="picked">★ 찜함·연락함 (<span id="pickCountTab">0</span>)</button>
+      <button class="tab-btn drop-tab" data-cat="dropped">✕ 드랍 제품 (<span id="dropCountTab">0</span>)</button>
       <button class="tab-btn" data-cat="케어·위생">케어·위생</button>
       <button class="tab-btn" data-cat="수면·안전">수면·안전</button>
       <button class="tab-btn" data-cat="외출·가방">외출·가방</button>
@@ -523,7 +555,10 @@
       <a class="thumb" href="https://www.antomignon.com/shop/shopdetail.html?branduid=12250243" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/antomignon.jpg" alt="앙또미뇽 무선 경량 콧물흡입기" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">케어·위생</span><span class="badge hot">추천 픽 ★</span><span class="badge date" title="펀딩 오픈 2025.06.09">🗓 와디즈 2025.06.09 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="antomignon">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="antomignon">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="antomignon" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">앙또미뇽 무선 경량 콧물흡입기</h2>
       <div class="maker">(주)제이숲 · 국내 생산</div>
@@ -534,9 +569,6 @@
         <a class="contact-chip" href="tel:031-845-5999">📞 031-845-5999</a>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="antomignon" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.antomignon.com/shop/shopdetail.html?branduid=12250243">공식몰 보기 ↗</a>
         <a class="store-link" target="_blank" rel="noopener" href="https://brand.naver.com/antomignon">브랜드스토어 ↗</a>
       </div>
@@ -546,7 +578,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/380370" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/mommyloom.jpg" alt="마미룸 돔형 아기 침대가드 V3 (방한 지붕)" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">수면·안전</span><span class="badge hot">2억+ 펀딩</span><span class="badge date" title="펀딩 기간 2025.11.24 ~ 2025.12.15">🗓 와디즈 2025.11.24 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="mommyloom">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="mommyloom">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="mommyloom" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">마미룸 돔형 아기 침대가드 V3 (방한 지붕)</h2>
       <div class="maker">마미룸</div>
@@ -557,9 +592,6 @@
         <a class="contact-chip" href="tel:070-4006-4806">📞 070-4006-4806</a>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="mommyloom" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/380370">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -568,7 +600,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/429918" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/mikahug.jpg" alt="미카스튜디오 허그슬링백 V.2" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">외출·가방</span><span class="badge live">12/11 펀딩중</span><span class="badge date" title="펀딩 기간 2026.11.18 ~ 2026.12.11">🗓 와디즈 2026.11.18 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="mikahug">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="mikahug">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="mikahug" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">미카스튜디오 허그슬링백 V.2</h2>
       <div class="maker">미카스튜디오</div>
@@ -578,9 +613,6 @@
         <button type="button" class="contact-chip mail-chip" data-mail="admin@mikastudio.kr" title="눌러서 메일 주소 복사">✉️ <span class="mail-text">admin@mikastudio.kr</span><span class="copy-hint">복사</span></button>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="mikahug" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/429918">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -589,7 +621,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/381560" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/mikaov.jpg" alt="미카스튜디오 초경량 오브백 (기저귀가방)" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">외출·가방</span><span class="badge hot">누적 55억</span><span class="badge date" title="펀딩 기간 2025.12.08 ~ 2025.12.31">🗓 와디즈 2025.12.08 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="mikaov">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="mikaov">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="mikaov" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">미카스튜디오 초경량 오브백 (기저귀가방)</h2>
       <div class="maker">미카스튜디오</div>
@@ -600,9 +635,6 @@
         <a class="contact-chip" href="tel:070-8983-4164">📞 070-8983-4164</a>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="mikaov" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/381560">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -611,7 +643,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/392566" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/noriter.jpg" alt="노리터보드 NEW 하로 미니 플레이 테이블" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">놀이·교구</span><span class="badge">2026 론칭</span><span class="badge date" title="펀딩 기간 2026.03.17 ~ 2026.03.25">🗓 와디즈 2026.03.17 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="noriter">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="noriter">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="noriter" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">노리터보드 NEW 하로 미니 플레이 테이블</h2>
       <div class="maker">노리터보드</div>
@@ -622,9 +657,6 @@
         <a class="contact-chip" href="tel:1544-2225">📞 1544-2225</a>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="noriter" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/392566">와디즈 보기 ↗</a>
         <a class="store-link" target="_blank" rel="noopener" href="https://smartstore.naver.com/noriterboard">스마트스토어 ↗</a>
       </div>
@@ -634,7 +666,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/425904" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/drpong.jpg" alt="피스하나 닥터퐁 헹굼 전용 항균 수세미" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">주방·세정</span><span class="badge hot">2억+ 앵콜</span><span class="badge date" title="펀딩 기간 2026.11.04 ~ 2026.11.30">🗓 와디즈 2026.11.04 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="drpong">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="drpong">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="drpong" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">피스하나 닥터퐁 헹굼 전용 항균 수세미</h2>
       <div class="maker">피스하나 주식회사</div>
@@ -645,9 +680,6 @@
         <a class="contact-chip" href="tel:010-5571-3611">📞 010-5571-3611</a>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="drpong" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/425904">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -656,7 +688,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/423190" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/dudustory.jpg" alt="두두스토리 NEW 그림자극장 무빙 (미피 한정판)" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">수면·안전</span><span class="badge hot">20만 선택</span><span class="badge date" title="펀딩 기간 2026.10.20 ~ 2026.10.31">🗓 와디즈 2026.10.20 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="dudustory">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="dudustory">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="dudustory" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">두두스토리 NEW 그림자극장 무빙 (미피 한정판)</h2>
       <div class="maker">주식회사 두두스토리</div>
@@ -666,9 +701,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="dudustory" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/423190">와디즈 보기 ↗</a>
         <a class="store-link" target="_blank" rel="noopener" href="https://brand.naver.com/doodoostory">브랜드스토어 ↗</a>
       </div>
@@ -678,7 +710,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/422010" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/duamoa.jpg" alt="뚜아모아 상하 분리형 듀오백 기저귀가방" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">외출·가방</span><span class="badge">특허 구조</span><span class="badge date" title="펀딩 기간 2026.09.29 ~ 2026.10.12">🗓 와디즈 2026.09.29 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="duamoa">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="duamoa">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="duamoa" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">뚜아모아 상하 분리형 듀오백 기저귀가방</h2>
       <div class="maker">뚜아모아</div>
@@ -688,9 +723,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="duamoa" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/422010">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -699,7 +731,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/400875" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/bomdal.jpg" alt="봄달 7가지 기능 올인원 블랭킷" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">외출·가방</span><span class="badge">장관상 금상</span><span class="badge date" title="펀딩 기간 2026.05.02 ~ 2026.05.17">🗓 와디즈 2026.05.02 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="bomdal">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="bomdal">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="bomdal" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">봄달 7가지 기능 올인원 블랭킷</h2>
       <div class="maker">봄달</div>
@@ -709,9 +744,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="bomdal" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/400875">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -720,7 +752,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/398368" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/hattung.jpg" alt="하뚱 세이하우스 사이언스 (입체 과학 병풍)" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">놀이·교구</span><span class="badge hot">누적 13억+</span><span class="badge date" title="펀딩 기간 2026.05.07 ~ 2026.05.25">🗓 와디즈 2026.05.07 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="hattung">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="hattung">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="hattung" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">하뚱 세이하우스 사이언스 (입체 과학 병풍)</h2>
       <div class="maker">하뚱 (처음교육)</div>
@@ -730,9 +765,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="hattung" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/398368">와디즈 보기 ↗</a>
         <a class="store-link" target="_blank" rel="noopener" href="https://brand.naver.com/hattung">브랜드스토어 ↗</a>
       </div>
@@ -742,7 +774,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/416179" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/birdit.jpg" alt="버딧 아이 주인공 맞춤형 동화책 '놀이북'" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">놀이·교구</span><span class="badge">커스텀 교구</span><span class="badge date" title="펀딩 기간 2026.09.17 ~ 2026.10.07">🗓 와디즈 2026.09.17 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="birdit">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="birdit">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="birdit" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">버딧 아이 주인공 맞춤형 동화책 '놀이북'</h2>
       <div class="maker">버딧</div>
@@ -752,9 +787,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="birdit" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/416179">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -763,7 +795,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detailPost/414481/news/609675" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/moadoux.jpg" alt="모아두 리틀그리드 800 TPU 퍼즐매트" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">리빙·매트</span><span class="badge">800mm 대형</span><span class="badge date" title="펀딩 기간 2026.09.11 ~ 2026.09.28">🗓 와디즈 2026.09.11 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="moadoux">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="moadoux">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="moadoux" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">모아두 리틀그리드 800 TPU 퍼즐매트</h2>
       <div class="maker">moa doux (모아두)</div>
@@ -773,9 +808,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="moadoux" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detailPost/414481/news/609675">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -784,7 +816,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/398864" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/chefwinn.jpg" alt="쉐프윈 5in1 올인원 이유식 냄비 (스마트쿠커)" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">주방·세정</span><span class="badge">동원금속 제조</span><span class="badge date" title="펀딩 기간 2026.04.30 ~ 2026.05.15">🗓 와디즈 2026.04.30 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="chefwinn">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="chefwinn">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="chefwinn" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">쉐프윈 5in1 올인원 이유식 냄비 (스마트쿠커)</h2>
       <div class="maker">제이디코프 · 동원금속</div>
@@ -794,9 +829,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="chefwinn" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/398864">와디즈 보기 ↗</a>
         <a class="store-link" target="_blank" rel="noopener" href="https://brand.naver.com/chefwin">브랜드스토어 ↗</a>
       </div>
@@ -806,7 +838,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/wcomingsoon/rwd/412102" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/lsbottle.jpg" alt="미세플라스틱 0% 독일 젖병 세정 듀오" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">주방·세정</span><span class="badge">독일 유기농</span><span class="badge date" title="펀딩 기간 2026.07.29 ~ 2026.08.11">🗓 와디즈 2026.07.29 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="lsbottle">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="lsbottle">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="lsbottle" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">미세플라스틱 0% 독일 젖병 세정 듀오</h2>
       <div class="maker">엘에스 인터네셔널</div>
@@ -816,9 +851,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="lsbottle" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/wcomingsoon/rwd/412102">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -827,7 +859,10 @@
       <a class="thumb" href="https://www.wadiz.io/web/campaign/detail/370253" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/suavinex.jpg" alt="스와비넥스 올실리콘 버터플라이 쪽쪽이" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">케어·위생</span><span class="badge">스페인 No.1</span><span class="badge date" title="펀딩 기간 2025.09.08 ~ 2025.09.14">🗓 와디즈 2025.09.08 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="suavinex">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="suavinex">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="suavinex" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">스와비넥스 올실리콘 버터플라이 쪽쪽이</h2>
       <div class="maker">(주)비앤씨컴퍼니</div>
@@ -837,9 +872,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="suavinex" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.io/web/campaign/detail/370253">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -848,7 +880,10 @@
       <a class="thumb" href="https://www.wadiz.kr/funding/290005/news/417400" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/beodle.jpg" alt="버들 LED 스마트 온도계 스푼" width="960" height="540" loading="lazy" decoding="async" onerror="this.closest('.thumb').classList.add('noimg')"></a>
       <div class="card-top">
         <div class="badges"><span class="badge">케어·위생</span><span class="badge">알림 1천+</span><span class="badge date" title="펀딩 기간 2024.06.28 ~ 2024.07.22">🗓 와디즈 2024.06.28 오픈</span></div>
-        <button type="button" class="pick-btn" data-action="pick" data-id="beodle">☆ 찜하기</button>
+        <div class="card-actions">
+          <button type="button" class="pick-btn" data-action="pick" data-id="beodle">☆ 찜하기</button>
+          <button type="button" class="drop-btn" data-action="drop" data-id="beodle" title="드랍 (드랍 제품으로 숨기기)" aria-label="드랍">✕</button>
+        </div>
       </div>
       <h2 class="card-title">버들 LED 스마트 온도계 스푼</h2>
       <div class="maker">(주)버들</div>
@@ -858,9 +893,6 @@
         <span class="contact-chip muted">와디즈 내 '메이커 문의하기'</span>
       </div>
       <div class="card-foot">
-        <select class="status-select" data-action="status" data-id="beodle" data-status="todo">
-          <option value="todo">미연락</option><option value="contacted">제안 보냄</option><option value="done">협의·진행</option>
-        </select>
         <a class="wadiz-link" target="_blank" rel="noopener" href="https://www.wadiz.kr/funding/290005/news/417400">와디즈 보기 ↗</a>
       </div>
     </article>
@@ -870,7 +902,7 @@
 </div>
 
 <div class="bottom-bar">
-  <div class="bottom-info">찜한 후보 <strong id="bottomPickCount">0</strong>곳</div>
+  <div class="bottom-info">찜(연락함) <strong id="bottomPickCount">0</strong> · 드랍 <strong id="bottomDropCount">0</strong></div>
   <div class="bottom-hint">찜한 카드는 맨 앞으로 이동해요</div>
 </div>
 
@@ -886,25 +918,27 @@ let searchQuery = "";
 cards.forEach((card, i) => { card.dataset.order = String(i); });
 let lastOrderKey = "";
 
-function isPicked(id) {
-  return localStorage.getItem("liveselek_pick_" + id) === "1";
-}
-function setPicked(id, val) {
-  if (val) localStorage.setItem("liveselek_pick_" + id, "1");
-  else localStorage.removeItem("liveselek_pick_" + id);
-}
-function getStatus(id) {
-  return localStorage.getItem("liveselek_status_" + id) || "todo";
-}
-function setStatus(id, val) {
-  localStorage.setItem("liveselek_status_" + id, val);
-}
+/* ---------- 저장소 (기존 찜 기록 liveselek_pick_ 호환) ---------- */
+const PICK_KEY = "liveselek_pick_";
+const DROP_KEY = "liveselek_drop_";
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+function isPicked(id) { return lsGet(PICK_KEY + id) === "1"; }       // 찜 = 제조사에 연락함
+function setPicked(id, val) { val ? lsSet(PICK_KEY + id, "1") : lsDel(PICK_KEY + id); }
+function isDropped(id) { return lsGet(DROP_KEY + id) === "1"; }      // 드랍 = 후보에서 제외
+function setDropped(id, val) { val ? lsSet(DROP_KEY + id, "1") : lsDel(DROP_KEY + id); }
 
 function applyOrder() {
   const sorted = cards.slice().sort((a, b) => {
+    const da = isDropped(a.dataset.id) ? 1 : 0;
+    const db = isDropped(b.dataset.id) ? 1 : 0;
+    if (da !== db) return da - db;                                   // 드랍 제품은 뒤로
     const pa = isPicked(a.dataset.id) ? 0 : 1;
     const pb = isPicked(b.dataset.id) ? 0 : 1;
-    if (pa !== pb) return pa - pb;
+    if (pa !== pb) return pa - pb;                                   // 찜(연락함)은 맨 앞으로
     return Number(a.dataset.order) - Number(b.dataset.order);
   });
   const key = sorted.map(c => c.dataset.id).join(",");
@@ -914,10 +948,19 @@ function applyOrder() {
 }
 
 function updateCounts() {
-  const pickedCount = cards.filter(c => isPicked(c.dataset.id)).length;
-  document.getElementById("summaryPill").textContent = `총 ${totalCount}개 · 찜 ${pickedCount}개`;
-  document.getElementById("pickCountTab").textContent = pickedCount;
-  document.getElementById("bottomPickCount").textContent = pickedCount;
+  const dropped = cards.filter(c => isDropped(c.dataset.id)).length;
+  const active = totalCount - dropped;
+  const picked = cards.filter(c => isPicked(c.dataset.id) && !isDropped(c.dataset.id)).length;
+
+  document.getElementById("summaryPill").textContent = `남은 ${active} · 찜 ${picked} · 드랍 ${dropped}`;
+  document.getElementById("allCountTab").textContent = active;
+  document.getElementById("pickCountTab").textContent = picked;
+  document.getElementById("dropCountTab").textContent = dropped;
+  document.getElementById("bottomPickCount").textContent = picked;
+  document.getElementById("bottomDropCount").textContent = dropped;
+
+  const dropTab = document.querySelector('.tab-btn.drop-tab');
+  if (dropTab) dropTab.classList.toggle("has-drop", dropped > 0);
 }
 
 function syncCards() {
@@ -928,21 +971,39 @@ function syncCards() {
     const id = card.dataset.id;
     const cat = card.dataset.cat;
     const picked = isPicked(id);
-    const status = getStatus(id);
+    const dropped = isDropped(id);
 
-    card.classList.toggle("picked", picked);
+    card.classList.toggle("picked", picked && !dropped);
+    card.classList.toggle("dropped", dropped);
+
+    // 찜 = 제조사에 연락했다는 표시
     const pickBtn = card.querySelector("[data-action='pick']");
-    if (pickBtn) pickBtn.textContent = picked ? "★ 찜함" : "☆ 찜하기";
+    if (pickBtn) {
+      pickBtn.textContent = picked ? "★ 찜함 · 연락함" : "☆ 찜하기";
+      pickBtn.setAttribute("aria-pressed", picked ? "true" : "false");
+      pickBtn.title = picked ? "제조사에 연락함으로 표시됨 (눌러서 해제)" : "눌러서 '제조사에 연락함' 표시";
+    }
 
-    const sel = card.querySelector("[data-action='status']");
-    if (sel) {
-      sel.value = status;
-      sel.dataset.status = status;
+    // 드랍 / 복구
+    const dropBtn = card.querySelector("[data-action='drop']");
+    if (dropBtn) {
+      dropBtn.textContent = dropped ? "↺ 복구" : "✕";
+      dropBtn.classList.toggle("restore", dropped);
+      const label = dropped ? "드랍 제품에서 되돌리기" : "드랍 (일반 목록에서 숨기기)";
+      dropBtn.title = label;
+      dropBtn.setAttribute("aria-label", label);
     }
 
     let show = true;
-    if (currentCat === "picked" && !picked) show = false;
-    else if (currentCat !== "all" && currentCat !== "picked" && cat !== currentCat) show = false;
+    if (currentCat === "dropped") {
+      show = dropped;
+    } else if (dropped) {
+      show = false;
+    } else if (currentCat === "picked") {
+      show = picked;
+    } else if (currentCat !== "all" && cat !== currentCat) {
+      show = false;
+    }
     if (show && q && !card.dataset.search.toLowerCase().includes(q)) show = false;
 
     card.style.display = show ? "" : "none";
@@ -950,6 +1011,9 @@ function syncCards() {
   });
 
   applyOrder();
+  emptyMsg.textContent = currentCat === "dropped"
+    ? "드랍한 제품이 없어요. 카드의 ✕를 누르면 여기로 옮겨집니다."
+    : "조건에 맞는 제품이 없어요.";
   emptyMsg.style.display = visibleCount === 0 ? "" : "none";
   updateCounts();
 }
@@ -965,7 +1029,7 @@ function showToast(msg) {
   toastEl.textContent = msg;
   requestAnimationFrame(() => toastEl.classList.add("show"));
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1700);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
 }
 
 async function copyText(text) {
@@ -1000,11 +1064,24 @@ grid.addEventListener("click", async (e) => {
     const nowPicked = !isPicked(id);
     setPicked(id, nowPicked);
     syncCards();
+    showToast(nowPicked ? "제조사에 연락함으로 표시했어요" : "찜(연락함) 표시를 해제했어요");
     if (nowPicked) {
       const card = pick.closest(".card");
       const top = card.getBoundingClientRect().top;
       if (top < 0) card.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    return;
+  }
+
+  const drop = e.target.closest("[data-action='drop']");
+  if (drop) {
+    const id = drop.dataset.id;
+    const dropping = !isDropped(id);
+    setDropped(id, dropping);
+    syncCards();
+    showToast(dropping
+      ? "드랍 제품으로 옮겼어요 · '드랍 제품' 탭에서 되돌릴 수 있어요"
+      : "다시 후보 목록으로 되돌렸어요");
     return;
   }
 
@@ -1025,14 +1102,6 @@ grid.addEventListener("click", async (e) => {
       showToast("복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.");
     }
   }
-});
-
-grid.addEventListener("change", (e) => {
-  const sel = e.target.closest("[data-action='status']");
-  if (!sel) return;
-  const id = sel.dataset.id;
-  setStatus(id, sel.value);
-  sel.dataset.status = sel.value;
 });
 
 document.getElementById("catTabs").addEventListener("click", (e) => {
