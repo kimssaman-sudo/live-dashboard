@@ -757,7 +757,7 @@
   function renderHero(){
     var a = remaining("today"), b = remaining("routine"), c = remaining("biz"), d = remaining("check") + remaining("cal");
     var done = ITEMS.filter(function(it){ return state.done[it.id]; }).length;
-    var txt = "인천 주안 지금 3°(체감 3°) 흐림이고, 오늘 최고 8°·최저 2°에 강수확률은 0%예요. 미세먼지 PM10 13·초미세먼지 PM2.5 7로 둘 다 좋음이에요. "
+    var txt = "인천 주안 지금 3°(체감 3°) 흐림, 오늘 최고 8°·최저 2°에 강수 0%. 미세먼지·초미세먼지 모두 좋음이에요. "
       + "오늘 할 일 " + a + "건, 자동 루틴 " + b + "건, 수익·공구 " + c + "건, 확인·일정 " + d + "건을 모았어요.";
     if(done > 0) txt += " 확인한 " + done + "건은 흐리게 표시해 뒀어요.";
     heroSum.textContent = txt;
