@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#A9DEFA">
+<meta name="robots" content="noindex,nofollow">
+<title>하루 한 자</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+/* 룩 후보 3가지와 고른 룩(하늘색 한자 교구 포스터)은 poster.css 맨 위 주석에 적어 두었습니다. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #2A1A0C;
+  background-color: #B7E5FC;
+  background-image:
+    radial-gradient(56vw 26vw at 88% -8vw, rgba(255, 255, 255, .74), transparent 70%),
+    radial-gradient(46vw 22vw at 2% 22vw, rgba(255, 255, 255, .5), transparent 70%),
+    linear-gradient(180deg, #9ED8F5 0%, #B7E5FC 44%, #A6DCF8 100%);
+  background-attachment: fixed;
+  font-family: 'Pretendard', -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+h1 { margin: 0; }
+button { font-family: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+.hj { font-family: 'HanjaSerif', 'Hahmlet', 'Noto Serif CJK KR', serif; font-weight: 700; }
+
+.shell {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 10px 14px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 머리말 ---------- */
+.top { display: flex; align-items: center; gap: 10px; padding: 4px 2px 0; }
+.seal {
+  flex: none; width: 46px; height: 46px; border-radius: 10px;
+  background: #D83B4D; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 13px; line-height: 1.02; letter-spacing: .02em;
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 0 rgba(140, 30, 45, .35), inset 0 0 0 2px rgba(255, 255, 255, .38);
+}
+.ttl { flex: 1; min-width: 0; }
+.ttl h1 { font-family: 'Jua', 'JuaPoster', sans-serif; font-weight: 400; font-size: clamp(21px, 6.3vw, 28px); line-height: 1.15; color: #2A1A0C; letter-spacing: -.02em; }
+.ttl h1 em {
+  font-style: normal; color: #1D5C99; padding: 0 .1em; border-radius: .2em;
+  background: linear-gradient(transparent 56%, #FFE24A 56%, #FFE24A 92%, transparent 92%);
+}
+.ttl p { margin: 2px 0 0; font-size: 12px; color: #3D5D74; font-weight: 500; }
+
+.prog { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; padding: 0 2px; font-size: 12.5px; color: #24465E; font-weight: 600; }
+.prog .dots { display: inline-flex; gap: 5px; }
+.prog .dots i { width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 2px solid #6FAED4; display: block; transition: background .15s ease; }
+.prog .dots i.done { background: #E0485A; border-color: #E0485A; }
+
+/* ---------- 날짜 탭 (한자 카드 + 토 복습 퀴즈 + 일 워크북) ---------- */
+.tabwrap {
+  position: sticky; top: 0; z-index: 30;
+  margin: 10px -14px 0; padding: 6px 14px;
+  background: linear-gradient(180deg, rgba(158, 216, 245, .97), rgba(166, 222, 250, .9));
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+}
+.tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.tab {
+  position: relative; min-height: 58px; padding: 4px 1px 5px; border-radius: 14px;
+  background: #FFFDF4; border: 2px solid #CFE6F5; box-shadow: 0 2px 0 rgba(40, 100, 140, .14);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  color: #274B66; cursor: pointer; transition: transform .1s ease, background .15s ease;
+}
+.tab .td { font-size: 10.5px; line-height: 1; color: #53718A; font-family: 'Pretendard', sans-serif; font-weight: 700; }
+.tab .th { font-size: 22px; line-height: 1.05; color: #2A1A0C; }
+.tab .th-word { font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 12.5px; line-height: 1.15; letter-spacing: -.03em; color: #2A1A0C; white-space: nowrap; }
+.tab .tk {
+  display: none; position: absolute; top: -6px; right: -4px; width: 19px; height: 19px; border-radius: 50%;
+  background: #E0485A; color: #fff; font-size: 11.5px; line-height: 19px; text-align: center; font-style: normal;
+  font-family: 'Pretendard', sans-serif; font-weight: 700; box-shadow: 0 0 0 2px #fff;
+}
+.tab.done .tk { display: block; }
+.tab.on { background: #1F3B57; border-color: #1F3B57; color: #fff; transform: translateY(-2px); box-shadow: 0 4px 0 rgba(15, 40, 65, .3); }
+.tab.on .td { color: #FFE24A; }
+.tab.on .th, .tab.on .th-word { color: #fff; }
+.tab:active { transform: scale(.96); }
+
+/* ---------- PDF 저장 버튼 ---------- */
+.actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.actgroup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.actlabel { margin: 0; padding: 2px 4px 0; font-size: 12px; line-height: 1.3; font-weight: 700; color: #2E5470; letter-spacing: .01em; }
+.printrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pr {
+  min-width: 0; min-height: 48px; padding: 6px 5px; border-radius: 13px; border: 2px solid #9CC3DE;
+  background: #F2FAFF; color: #1F4463; font-family: 'Jua', 'JuaPoster', sans-serif; font-weight: 400;
+  font-size: 13px; line-height: 1.2; letter-spacing: -.01em; word-break: keep-all;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-shadow: 0 3px 0 rgba(40, 100, 140, .16); cursor: pointer;
+}
+.pr:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(40, 100, 140, .16); }
+.pr .ic { width: 18px; height: 18px; display: block; }
+.dl {
+  min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 14px;
+  border-radius: 16px; text-decoration: none; cursor: pointer;
+  color: #fff; background: linear-gradient(100deg, #C24906, #C84F08);
+  box-shadow: 0 4px 0 rgba(120, 45, 5, .35);
+  transition: transform .1s ease;
+}
+.dl:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(120, 45, 5, .35); }
+.dl .ic { flex: none; width: 24px; height: 24px; display: block; }
+.dl .tx { display: flex; flex-direction: column; min-width: 0; }
+.dl .t { font-family: 'Jua', 'JuaPoster', sans-serif; font-weight: 400; font-size: 16.5px; line-height: 1.2; letter-spacing: -.01em; }
+.dl .s { font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .97; }
+.dl.week { background: #FFFDF4; color: #1F4463; border: 2px solid #B6D8EE; box-shadow: 0 4px 0 rgba(40, 100, 140, .16); }
+.dl.week .s { color: #4F6E86; }
+.dl.week:active { box-shadow: 0 2px 0 rgba(40, 100, 140, .16); }
+.dl.busy { opacity: .85; }
+.dl.ready { background: linear-gradient(100deg, #1D7543, #21854F); box-shadow: 0 4px 0 rgba(12, 70, 38, .3); }
+.dl.week.ready { background: linear-gradient(100deg, #1D7543, #21854F); color: #fff; border-color: #1D7543; }
+.dl.week.ready .s { color: #fff; }
+.dl.note { background: #F2FAFF; color: #1F4463; border: 2px solid #9CC3DE; box-shadow: 0 4px 0 rgba(40, 100, 140, .16); }
+.dl.note .s { color: #4F6E86; }
+.dl.note:active { box-shadow: 0 2px 0 rgba(40, 100, 140, .16); }
+.dl.note.ready { background: linear-gradient(100deg, #1D7543, #21854F); color: #fff; border-color: #1D7543; }
+.dl.note.ready .s { color: #fff; }
+.dl.ready:not(.week) { animation: dlPulse 1.2s ease-in-out 2; }
+@keyframes dlPulse { 50% { transform: scale(1.02); } }
+
+/* ---------- 포스터 무대 ---------- */
+.stage { margin-top: 12px; }
+.dayview { display: none; }
+.dayview.on { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.poster { font-size: calc(min(100vw - 28px, 572px) / 33.6); }
+
+/* ---------- 6일차 복습 퀴즈 (인터랙티브) ---------- */
+.qz, .wb { display: flex; flex-direction: column; gap: 10px; }
+.qz-head, .wb-head { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+.qz-badge, .wb-badge {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px;
+  background: #C23B4E; color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: 0;
+}
+.wb-badge { background: #1F3B57; color: #FFE24A; }
+.qz-count { margin-left: auto; font-size: 13px; font-weight: 700; color: #24465E; }
+.qz-card {
+  background: #FFFDF4; border: 2px solid #B6D8EE; border-radius: 20px; box-shadow: 0 4px 0 rgba(40, 100, 140, .15);
+  padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.qz-lead { margin: 0; font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 18px; line-height: 1.3; color: #1D5C99; text-align: center; word-break: keep-all; }
+.qz-say {
+  align-self: center; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 2px solid #C4DCEB;
+  background: #F2FAFF; color: #245C8C; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.qz-say:active { transform: translateY(1px); }
+.qz-prompt {
+  min-height: 152px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 8px 6px; border-radius: 16px; background: linear-gradient(180deg, #E9F7FF, #D7F0FF); border: 2px dashed #9CC3DE;
+}
+.qz-pic { width: 132px; height: 126px; display: flex; align-items: center; justify-content: center; }
+.qz-pic svg { width: 100%; height: 100%; display: block; }
+.qz-word { font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 27px; line-height: 1.05; color: #2A1A0C; }
+.qz-big { font-size: 104px; line-height: 1; color: #1F0F04; font-family: 'HanjaSerif', 'Hahmlet', serif; font-weight: 700; }
+.qz-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.qz-opt {
+  min-height: 74px; border-radius: 16px; border: 2px solid #B6D8EE; background: #fff; color: #1F0F04;
+  cursor: pointer; box-shadow: 0 4px 0 rgba(40, 100, 140, .16);
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+.qz-opt.hj { font-size: 42px; font-family: 'HanjaSerif', 'Hahmlet', serif; font-weight: 700; }
+.qz-opt.txt { font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 19px; color: #2B1808; }
+.qz-opt:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(40, 100, 140, .16); }
+.qz-opt.ok { background: linear-gradient(100deg, #1D7543, #21854F); border-color: #1D7543; color: #fff; box-shadow: 0 4px 0 rgba(12, 70, 38, .3); }
+.qz-opt.no { background: #F4E5E7; border-color: #E3B7BD; color: #B88990; box-shadow: none; animation: qzShake .3s ease; }
+.qz-opt:disabled { cursor: default; }
+@keyframes qzShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.qz-feed { margin: 0; min-height: 22px; text-align: center; font-size: 15px; font-weight: 700; color: #1D7543; }
+.qz-feed.bad { color: #B02C41; }
+.qz-result {
+  background: #FFFDF4; border: 2px solid #F4C182; border-radius: 20px; box-shadow: 0 4px 0 rgba(190, 120, 40, .14);
+  padding: 22px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.qz-stars { font-size: 38px; letter-spacing: 3px; line-height: 1; color: #E9A21B; }
+.qz-rtitle { margin: 0; font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 24px; color: #C23B4E; }
+.qz-rsub { margin: 0; font-size: 14px; color: #3D5D74; font-weight: 600; }
+.qz-again {
+  margin-top: 6px; min-height: 52px; padding: 0 22px; border-radius: 16px; border: none;
+  background: linear-gradient(100deg, #1F3B57, #274F75); color: #fff; font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 17px;
+  cursor: pointer; box-shadow: 0 4px 0 rgba(15, 40, 65, .3);
+}
+.qz-again:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(15, 40, 65, .3); }
+
+/* ---------- 7일차 종합 워크북 (인터랙티브) ---------- */
+.wb-title { margin-left: auto; font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 14px; color: #245C8C; }
+.wb-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wb-card {
+  min-height: 84px; padding: 4px 2px; border-radius: 16px; border: 2px solid #CFE6F5; background: #FFFDF4;
+  box-shadow: 0 3px 0 rgba(40, 100, 140, .14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer; color: #274B66;
+}
+.wb-card .wc-char { font-size: 38px; line-height: 1; color: #1F0F04; font-family: 'HanjaSerif', 'Hahmlet', serif; font-weight: 700; }
+.wb-card .wc-read { font-size: 11.5px; font-weight: 700; color: #3D5D74; white-space: nowrap; }
+.wb-card:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(40, 100, 140, .14); }
+.wb-card.on { background: #1F3B57; border-color: #1F3B57; }
+.wb-card.on .wc-read { color: #FFE24A; }
+.wb-card.on .wc-char { color: #fff; }
+.wb-card.pop { animation: wcPop .35s ease; }
+@keyframes wcPop { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.wb-sec {
+  background: #FFFDF4; border: 2px solid #B6D8EE; border-radius: 20px; box-shadow: 0 4px 0 rgba(40, 100, 140, .14);
+  padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.wb-sec-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 17px; color: #1D5C99; }
+.wb-lead { font-family: 'Pretendard', sans-serif; font-size: 13.5px; font-weight: 700; color: #24465E; }
+.find-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.find-cell {
+  aspect-ratio: 1 / 1; min-height: 46px; border-radius: 12px; border: 2px solid #CFE6F5; background: #fff;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1F0F04;
+  font-family: 'HanjaSerif', 'Hahmlet', serif; font-weight: 700; font-size: clamp(22px, 7vw, 30px); line-height: 1;
+  transition: transform .08s ease, background .15s ease;
+}
+.find-cell:active { transform: scale(.95); }
+.find-cell.ok { background: linear-gradient(100deg, #1D7543, #21854F); border-color: #1D7543; color: #fff; }
+.find-cell.bad { border-color: #E3B7BD; background: #F4E5E7; animation: qzShake .3s ease; }
+.find-foot { display: flex; align-items: center; gap: 8px; }
+.find-prog { font-size: 13px; font-weight: 700; color: #24465E; }
+.mini {
+  margin-left: auto; min-height: 38px; padding: 0 14px; border-radius: 11px; border: 2px solid #C4DCEB;
+  background: #F2FAFF; color: #245C8C; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.mini:active { transform: translateY(1px); }
+.trace-chips { display: flex; gap: 6px; }
+.trace-chip {
+  flex: 1; min-width: 0; min-height: 46px; border-radius: 12px; border: 2px solid #CFE6F5; background: #fff;
+  font-family: 'HanjaSerif', 'Hahmlet', serif; font-weight: 700; font-size: 24px; color: #1F0F04; cursor: pointer;
+}
+.trace-chip.on { background: #1F3B57; border-color: #1F3B57; color: #FFE24A; }
+.trace-wrap {
+  position: relative; align-self: center; width: min(100%, 320px); aspect-ratio: 1 / 1;
+  border-radius: 18px; border: 2px solid #9CC3DE; background: #fff; overflow: hidden;
+}
+.trace-ghost {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'HanjaSerif', 'Hahmlet', serif; font-weight: 700; font-size: 230px; line-height: 1; color: #D5E7F3;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+#traceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.trace-foot { display: flex; align-items: center; gap: 8px; }
+.wb-msg { margin: 0; min-height: 20px; text-align: center; font-size: 14px; font-weight: 700; color: #1D7543; }
+
+/* ---------- 오늘 배웠어요 + 앞뒤 넘기기 ---------- */
+.learn { margin-top: 14px; display: grid; gap: 8px; }
+.stampbtn {
+  width: 100%; min-height: 62px; padding: 8px 14px; border: none; border-radius: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(100deg, #C92F42, #D53B4E); color: #fff;
+  box-shadow: 0 5px 0 rgba(130, 25, 40, .36);
+  transition: transform .08s ease, background .2s ease;
+}
+.stampbtn .st-main { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.stampbtn .st-t { font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 19px; line-height: 1.2; letter-spacing: -.01em; }
+.stampbtn small { font-size: 11.5px; font-weight: 500; opacity: .95; }
+.stampbtn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(150, 35, 50, .32); }
+.stampbtn.on { background: #FFFDF4; color: #B02C41; border: 2px solid #E0485A; box-shadow: 0 4px 0 rgba(150, 35, 50, .16); }
+.stampbtn.on small { opacity: 1; color: #8A4A55; }
+.ghostbtn {
+  justify-self: center; min-height: 44px; padding: 0 18px; border-radius: 12px;
+  border: 2px solid #C4DCEB; background: rgba(255, 253, 244, .8); color: #45637A;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ghostbtn[hidden] { display: none; }
+.ghostbtn:active { transform: translateY(1px); }
+
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 2px; }
+.pg {
+  min-height: 48px; padding: 0 8px; border-radius: 14px; border: 2px solid #B6D8EE; background: #FFFDF4;
+  color: #1F4463; font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 15px; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(40, 100, 140, .15);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pg:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(40, 100, 140, .15); }
+.pg:disabled { opacity: .36; box-shadow: none; cursor: default; }
+.pos { font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 14px; color: #234860; white-space: nowrap; text-align: center; }
+
+/* ---------- 넓은 화면(태블릿·PC 보기 링크) ---------- */
+@media (min-width: 900px) {
+  .shell {
+    max-width: 1000px; padding-top: 22px;
+    display: grid; grid-template-columns: 264px minmax(0, 572px); gap: 26px;
+    justify-content: center; align-items: start;
+  }
+  .side { position: sticky; top: 18px; }
+  .ttl h1 { font-size: 24px; }
+  .ttl p { font-size: 11.5px; }
+  .prog { font-size: 12px; }
+  .tabwrap { position: static; margin: 12px 0 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tabs { grid-template-columns: 1fr; gap: 6px; }
+  .tab { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 50px; padding: 5px 12px; }
+  .tab .td { width: 32px; font-size: 12.5px; text-align: left; }
+  .tab .th { font-size: 21px; }
+  .tab .th-word { font-size: 15px; }
+  .tab .tk { position: static; margin-left: auto; width: 22px; height: 22px; line-height: 22px; box-shadow: none; }
+  .actions { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dayview.on { animation: none; }
+  .dl.ready:not(.week) { animation: none; }
+}
+
+/* ---------- PC 인쇄(인쇄 창 → 'PDF로 저장'/프린터)용 A4 페이지 ---------- */
+@media screen { #printRoot { display: none; } }
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body {
+    margin: 0 !important; padding: 0 !important; width: 210mm; min-height: 0 !important;
+    background: #FFFFFF !important; background-image: none !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  html body > .shell { display: none !important; }
+  #printRoot { display: block !important; }
+  .print-page {
+    display: block; width: 210mm; height: 297mm; overflow: hidden; position: relative; background: #FFFFFF;
+    break-after: page; page-break-after: always;
+  }
+  .print-page:last-child { break-after: auto; page-break-after: auto; }
+  .print-page .poster, .print-page .sheet { width: 100%; height: 100%; font-size: 6.25mm; }
+  .print-page .poster { border-radius: 0; box-shadow: none; justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="side">
+    <header class="top">
+      <div class="seal" aria-hidden="true"><span>하루</span><span>한자</span></div>
+      <div class="ttl">
+        <h1>어린이 <em>하루 한 자</em></h1>
+        <p>평일 5일 한 글자씩 · 주말엔 복습 퀴즈와 워크북</p>
+      </div>
+    </header>
+    <div class="prog">
+      <span id="progTxt">이번 주 5글자 · 배운 글자 0 / 5</span>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+    </div>
+    <div class="tabwrap">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="날짜별 한자"></nav>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="actions">
+      <div class="actgroup">
+        <p class="actlabel">A4 PDF 파일 저장</p>
+        <a class="dl" id="dlToday" href="pdfs/day1.pdf" download="하루한자_1일차_山.pdf" role="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="tx"><span class="t">오늘 A4 PDF 저장</span><span class="s"></span></span>
+        </a>
+        <a class="dl week" id="dlWeek" href="pdfs/week1.pdf" download="하루한자_1주차_7쪽.pdf" role="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="tx"><span class="t">7일치 묶음 PDF 저장</span><span class="s"></span></span>
+        </a>
+        <a class="dl note" id="dlNote" href="pdfs/note.pdf" download="하루한자_쓰기노트.pdf" role="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13.5 17.5l4-4 1.6 1.6-4 4-2.2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span class="tx"><span class="t">쓰기 노트 PDF 저장</span><span class="s"></span></span>
+        </a>
+      </div>
+      <div class="actgroup">
+        <p class="actlabel">바로 인쇄 (인쇄 창에서 프린터 또는 ‘PDF로 저장’)</p>
+        <div class="printrow">
+          <button class="pr" id="prToday" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>오늘 A4 바로 인쇄</span>
+          </button>
+          <button class="pr" id="prWeek" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>7일치 묶음 바로 인쇄</span>
+          </button>
+          <button class="pr" id="prNote" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>쓰기 노트 바로 인쇄</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="stage" id="stage" aria-live="polite"></section>
+
+    <div class="learn">
+      <button class="stampbtn" id="stampBtn" type="button">
+        <span class="st-main"><span class="st-t" id="stTxt">오늘 배웠어요!</span><small id="stSub">눌러서 오늘의 도장을 찍어요</small></span>
+      </button>
+      <button class="ghostbtn" id="clearBtn" type="button" hidden>도장 지우기</button>
+      <div class="pager">
+        <button class="pg" id="prevBtn" type="button">← 이전 글자</button>
+        <span class="pos" id="posTxt"></span>
+        <button class="pg" id="nextBtn" type="button">다음 글자 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<script src="hanja-data.js"></script>
+<script src="pdf-manifest.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DAYS = window.HANJA_DAYS;
+  var LEARN = DAYS.length;            /* 평일 5글자 */
+  var TOTAL = LEARN + 2;              /* 6일차 = 복습 퀴즈, 7일차 = 종합 워크북 */
+  var MAN = window.HANJA_PDF || {};
+  var stage = document.getElementById('stage');
+  var tabsEl = document.getElementById('tabs');
+  var dotsEl = document.getElementById('dots');
+  var progTxt = document.getElementById('progTxt');
+  var dlToday = document.getElementById('dlToday');
+  var dlWeek = document.getElementById('dlWeek');
+  var dlNote = document.getElementById('dlNote');
+  var stampBtn = document.getElementById('stampBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var stTxt = document.getElementById('stTxt');
+  var stSub = document.getElementById('stSub');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var posTxt = document.getElementById('posTxt');
+  var printRoot = document.getElementById('printRoot');
+  var cur = 1;
+
+  /* ---------- 날짜 도우미 ---------- */
+  function ymd(dt) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
+  }
+  function koMD(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return '';
+    var p = s.split('-');
+    return (+p[1]) + '월 ' + (+p[2]) + '일';
+  }
+  function dotMD(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return '';
+    var p = s.split('-');
+    return (+p[1]) + '.' + (+p[2]);
+  }
+  function fmtBytes(b) {
+    if (!b) return '';
+    return b >= 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.round(b / 1024) + 'KB';
+  }
+
+  /* ---------- 도장 저장 (하루에 한 키씩) ---------- */
+  function keyOf(day) { return 'hanja.done.' + day; }
+  function doneDate(day) {
+    try { return localStorage.getItem(keyOf(day)) || ''; } catch (e) { return ''; }
+  }
+  function setDone(day, v) {
+    try {
+      if (v) localStorage.setItem(keyOf(day), v);
+      else localStorage.removeItem(keyOf(day));
+    } catch (e) {}
+  }
+
+  /* ---------- 소리 · 읽어 주기 ---------- */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ac = null;
+  function beep(freq, start, dur, type, vol) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(start); o.stop(start + dur + 0.03);
+  }
+  function sound(kind) {
+    try {
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      if (ac.state === 'suspended') ac.resume();
+      var t = ac.currentTime + 0.01;
+      if (kind === 'ok') { beep(659, t, .14, 'sine', .16); beep(880, t + .12, .22, 'sine', .16); }
+      else if (kind === 'no') { beep(247, t, .2, 'triangle', .12); }
+      else if (kind === 'win') { beep(523, t, .13); beep(659, t + .11, .13); beep(784, t + .22, .13); beep(1047, t + .33, .36); }
+    } catch (e) {}
+  }
+  function speak(text) {
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(String(text));
+      u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 1.06;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function stopSpeak() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
+
+  /* ---------- 화면 그리기 ---------- */
+  stage.innerHTML = DAYS.map(function (d) {
+    return '<div class="dayview" data-day="' + d.day + '" role="tabpanel">' + window.HANJA_renderPoster(d, 'art/') + '</div>';
+  }).join('') +
+    '<div class="dayview quizview" data-day="6" role="tabpanel"></div>' +
+    '<div class="dayview wbview" data-day="7" role="tabpanel"></div>';
+
+  DAYS.forEach(function (d) {
+    var poster = stage.querySelector('.dayview[data-day="' + d.day + '"] .poster');
+    var scene = poster.querySelector('.scene');
+    var seal = document.createElement('div');
+    seal.className = 'seal-stamp';
+    seal.setAttribute('aria-hidden', 'true');
+    seal.innerHTML = '<b>오늘<br>배웠어요!</b><i></i>';
+    scene.appendChild(seal);
+  });
+
+  tabsEl.innerHTML = DAYS.map(function (d) {
+      return '<button class="tab" type="button" role="tab" aria-selected="false" data-day="' + d.day + '">' +
+        '<span class="td">' + d.day + '일</span><span class="th hj" lang="ko-Hani">' + d.char + '</span>' +
+        '<i class="tk" aria-hidden="true">✓</i></button>';
+    }).join('') +
+    '<button class="tab tab-word" type="button" role="tab" aria-selected="false" data-day="6">' +
+      '<span class="td">6일</span><span class="th-word">퀴즈</span><i class="tk" aria-hidden="true">✓</i></button>' +
+    '<button class="tab tab-word" type="button" role="tab" aria-selected="false" data-day="7">' +
+      '<span class="td">7일</span><span class="th-word">워크북</span><i class="tk" aria-hidden="true">✓</i></button>';
+
+  dotsEl.innerHTML = DAYS.map(function () { return '<i></i>'; }).join('');
+
+  function dayObj(n) {
+    for (var i = 0; i < DAYS.length; i++) if (DAYS[i].day === n) return DAYS[i];
+    return DAYS[0];
+  }
+  function shortLabel(n) {
+    if (n <= LEARN) { var d = dayObj(n); return n + '일차 ' + d.char; }
+    return n === LEARN + 1 ? '복습 퀴즈' : '워크북';
+  }
+
+  function refreshAll() {
+    var doneCount = 0;
+    DAYS.forEach(function (d, i) {
+      var isDone = !!doneDate(d.day);
+      if (isDone) doneCount++;
+      var tab = tabsEl.querySelector('.tab[data-day="' + d.day + '"]');
+      tab.classList.toggle('done', isDone);
+      var poster = stage.querySelector('.dayview[data-day="' + d.day + '"] .poster');
+      poster.classList.toggle('stamped', isDone);
+      poster.querySelector('.seal-stamp i').textContent = dotMD(doneDate(d.day));
+      dotsEl.children[i].classList.toggle('done', isDone);
+    });
+    [LEARN + 1, LEARN + 2].forEach(function (n) {
+      var tab = tabsEl.querySelector('.tab[data-day="' + n + '"]');
+      if (tab) tab.classList.toggle('done', !!doneDate(n));
+    });
+    progTxt.textContent = doneCount === LEARN
+      ? '이번 주 ' + LEARN + '글자를 모두 배웠어요!'
+      : '이번 주 ' + LEARN + '글자 · 배운 글자 ' + doneCount + ' / ' + LEARN;
+
+    if (cur <= LEARN) {
+      var d = dayObj(cur);
+      var date = doneDate(cur);
+      stampBtn.hidden = false;
+      if (date) {
+        stampBtn.classList.add('on');
+        stTxt.textContent = '오늘 배웠어요! ✓';
+        stSub.textContent = koMD(date) + '에 도장을 찍었어요';
+        clearBtn.hidden = false;
+      } else {
+        stampBtn.classList.remove('on');
+        stTxt.textContent = '오늘 배웠어요!';
+        stSub.textContent = '눌러서 ' + d.day + '일차 ' + d.char + ' 도장을 찍어요';
+        clearBtn.hidden = true;
+      }
+      posTxt.textContent = d.day + '일차 · ' + d.char + ' (' + (d.read || d.eum) + ')';
+    } else if (cur === LEARN + 1) {
+      stampBtn.hidden = true; clearBtn.hidden = true; stampBtn.classList.remove('on');
+      posTxt.textContent = '6일차 · 복습 퀴즈';
+    } else {
+      stampBtn.hidden = true; clearBtn.hidden = true; stampBtn.classList.remove('on');
+      posTxt.textContent = '7일차 · 종합 워크북';
+    }
+    prevBtn.disabled = cur <= 1;
+    nextBtn.disabled = cur >= TOTAL;
+    prevBtn.textContent = cur > 1 ? '← ' + shortLabel(cur - 1) : '← 이전';
+    nextBtn.textContent = cur < TOTAL ? shortLabel(cur + 1) + ' →' : '다음 →';
+  }
+
+  function setDay(n, opts) {
+    opts = opts || {};
+    var was = cur;
+    cur = Math.min(TOTAL, Math.max(1, n | 0));
+    if (cur !== was) stopSpeak();
+    Array.prototype.forEach.call(document.querySelectorAll('.dayview'), function (el) {
+      el.classList.toggle('on', +el.getAttribute('data-day') === cur);
+    });
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function (el) {
+      var on = +el.getAttribute('data-day') === cur;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+      el.tabIndex = on ? 0 : -1;
+    });
+    try { sessionStorage.setItem('hanja.cur', String(cur)); } catch (e) {}
+    setTodayDl();
+    refreshAll();
+    if (opts.scroll) {
+      try { window.scrollTo({ top: 0, behavior: opts.smooth ? 'smooth' : 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+
+  /* ---------- 도장 찍기 (평일 1~5일차) ---------- */
+  stampBtn.addEventListener('click', function () {
+    if (cur > LEARN) return;
+    if (doneDate(cur)) return;
+    var now = ymd(new Date());
+    setDone(cur, now);
+    var poster = stage.querySelector('.dayview[data-day="' + cur + '"] .poster');
+    var seal = poster.querySelector('.seal-stamp');
+    seal.classList.remove('land');
+    void seal.offsetWidth;
+    seal.classList.add('land');
+    refreshAll();
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+  });
+
+  clearBtn.addEventListener('click', function () {
+    if (cur > LEARN) return;
+    setDone(cur, '');
+    var poster = stage.querySelector('.dayview[data-day="' + cur + '"] .poster');
+    poster.querySelector('.seal-stamp').classList.remove('land');
+    refreshAll();
+  });
+
+  /* ---------- 탭 · 앞뒤 넘기기 ---------- */
+  tabsEl.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('.tab') : null;
+    if (!t) return;
+    setDay(+t.getAttribute('data-day'), { scroll: true, smooth: true });
+  });
+  prevBtn.addEventListener('click', function () { if (cur > 1) setDay(cur - 1); });
+  nextBtn.addEventListener('click', function () { if (cur < TOTAL) setDay(cur + 1); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    if (ev.key === 'ArrowLeft' && cur > 1) setDay(cur - 1);
+    if (ev.key === 'ArrowRight' && cur < TOTAL) setDay(cur + 1);
+  });
+
+  /* ================= 6일차(토) 복습 퀴즈 — 인터랙티브 ================= */
+  var quizEl = stage.querySelector('.dayview[data-day="6"]');
+  quizEl.innerHTML =
+    '<section class="qz" aria-label="6일차 복습 퀴즈">' +
+      '<div class="qz-head"><span class="qz-badge">6일차 · 토요일 복습</span><span class="qz-count" id="qzCount"></span></div>' +
+      '<div class="qz-card" id="qzCard">' +
+        '<p class="qz-lead" id="qzLead"></p>' +
+        '<button class="qz-say" id="qzSay" type="button">🔊 문제 듣기</button>' +
+        '<div class="qz-prompt" id="qzPrompt"></div>' +
+        '<div class="qz-opts" id="qzOpts"></div>' +
+        '<p class="qz-feed" id="qzFeed" aria-live="polite"></p>' +
+      '</div>' +
+      '<div class="qz-done" id="qzDone" hidden>' +
+        '<div class="qz-result">' +
+          '<div class="qz-stars" id="qzStars" aria-hidden="true"></div>' +
+          '<p class="qz-rtitle">복습 퀴즈 완성!</p>' +
+          '<p class="qz-rsub" id="qzRsub"></p>' +
+          '<button class="qz-again" id="qzAgain" type="button">다시 풀기</button>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+  var qzCount = quizEl.querySelector('#qzCount');
+  var qzCard = quizEl.querySelector('#qzCard');
+  var qzLead = quizEl.querySelector('#qzLead');
+  var qzSay = quizEl.querySelector('#qzSay');
+  var qzPrompt = quizEl.querySelector('#qzPrompt');
+  var qzOpts = quizEl.querySelector('#qzOpts');
+  var qzFeed = quizEl.querySelector('#qzFeed');
+  var qzDone = quizEl.querySelector('#qzDone');
+  var qzStars = quizEl.querySelector('#qzStars');
+  var qzRsub = quizEl.querySelector('#qzRsub');
+  var qzAgain = quizEl.querySelector('#qzAgain');
+
+  function makeOpts(correct, others, seed) {
+    var pos = seed % 3;
+    var out = [null, null, null];
+    out[pos] = correct;
+    var k = 0;
+    for (var i = 0; i < 3; i++) if (out[i] === null) out[i] = others[k++];
+    return out;
+  }
+
+  var QUIZ = (function () {
+    var seq = [
+      { t: 'pic', day: 1 }, { t: 'read', day: 2 }, { t: 'pic', day: 3 }, { t: 'read', day: 4 }, { t: 'pic', day: 5 },
+      { t: 'read', day: 1 }, { t: 'pic', day: 2 }, { t: 'read', day: 3 }, { t: 'pic', day: 4 }, { t: 'read', day: 5 }
+    ];
+    return seq.map(function (s, qi) {
+      var d = dayObj(s.day);
+      var idx = DAYS.indexOf(d);
+      var o1 = DAYS[(idx + 1) % LEARN], o2 = DAYS[(idx + 2) % LEARN];
+      if (s.t === 'pic') {
+        return {
+          type: 'pic',
+          lead: '그림을 보고 알맞은 한자를 골라 보세요!',
+          promptHtml: '<div class="qz-pic">' + d.pic + '</div><div class="qz-word">' + d.word + '</div>',
+          sayText: d.word + '을 나타내는 한자는 무엇일까요?',
+          correct: d.char,
+          opts: makeOpts(d.char, [o1.char, o2.char], qi),
+          okText: '맞았어요! ' + d.word + '은 ' + d.char + ', ' + d.read + '!'
+        };
+      }
+      return {
+        type: 'read',
+        lead: '한자를 보고 뜻과 소리를 골라 보세요!',
+        promptHtml: '<div class="qz-big hj" lang="ko-Hani">' + d.char + '</div>',
+        sayText: '이 한자는 무엇이라고 읽을까요?',
+        correct: d.read,
+        opts: makeOpts(d.read, [o1.read, o2.read], qi),
+        okText: '맞았어요! ' + d.char + '는 ' + d.read + '!'
+      };
+    });
+  })();
+
+  var qz = { idx: 0, firstTry: true, firstCount: 0, locked: false, finished: false };
+  window.HANJA_QUIZ = QUIZ;             /* 검증용 */
+
+  function qzRender() {
+    var q = QUIZ[qz.idx];
+    qz.firstTry = true; qz.locked = false;
+    qzDone.hidden = true; qzCard.hidden = false;
+    qzCount.textContent = (qz.idx + 1) + ' / ' + QUIZ.length;
+    qzLead.textContent = q.lead;
+    qzPrompt.innerHTML = q.promptHtml;
+    qzFeed.textContent = '';
+    qzFeed.classList.remove('bad');
+    qzOpts.innerHTML = '';
+    q.opts.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qz-opt ' + (q.type === 'pic' ? 'hj' : 'txt');
+      b.textContent = v;
+      b.setAttribute('data-val', v);
+      if (q.type === 'pic') b.setAttribute('lang', 'ko-Hani');
+      b.addEventListener('click', function () { qzPick(b, v); });
+      qzOpts.appendChild(b);
+    });
+  }
+
+  function qzPick(btn, val) {
+    if (qz.locked || qz.finished) return;
+    var q = QUIZ[qz.idx];
+    if (val === q.correct) {
+      qz.locked = true;
+      btn.classList.add('ok');
+      btn.classList.remove('no');
+      qzFeed.classList.remove('bad');
+      qzFeed.textContent = q.okText + ' 👏';
+      sound('ok'); speak(q.okText);
+      if (qz.firstTry) qz.firstCount++;
+      try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+      var next = qz.idx + 1;
+      setTimeout(function () {
+        if (next >= QUIZ.length) qzFinish();
+        else { qz.idx = next; qzRender(); }
+      }, 1150);
+    } else {
+      qz.firstTry = false;
+      if (!btn.classList.contains('no')) {
+        btn.classList.add('no');
+        btn.disabled = true;
+      }
+      qzFeed.classList.add('bad');
+      qzFeed.textContent = '다시 한번 생각해 볼까요?';
+      sound('no'); speak('다시 한번 생각해 볼까요?');
+    }
+  }
+
+  function qzFinish() {
+    qz.finished = true;
+    qzCard.hidden = true;
+    qzDone.hidden = false;
+    var n = qz.firstCount;
+    var stars = n >= 9 ? 3 : n >= 7 ? 2 : 1;
+    var st = '';
+    for (var i = 0; i < 3; i++) st += i < stars ? '★' : '☆';
+    qzStars.textContent = st;
+    qzRsub.textContent = '첫 번째에 맞힌 문제 ' + n + ' / ' + QUIZ.length + ' · 참 잘했어요!';
+    qzCount.textContent = '완료!';
+    sound('win'); speak('복습 퀴즈를 다 풀었어요! 참 잘했어요!');
+    if (!doneDate(6)) setDone(6, ymd(new Date()));
+    try {
+      var best = +(localStorage.getItem('hanja.quiz.best') || 0);
+      if (n > best) localStorage.setItem('hanja.quiz.best', String(n));
+    } catch (e) {}
+    refreshAll();
+  }
+
+  function qzStart() {
+    qz.idx = 0; qz.firstTry = true; qz.firstCount = 0; qz.locked = false; qz.finished = false;
+    qzRender();
+  }
+  qzAgain.addEventListener('click', function () { qzStart(); });
+  qzSay.addEventListener('click', function () { if (!qz.finished) speak(QUIZ[qz.idx].sayText); });
+  qzStart();
+
+  /* ================= 7일차(일) 종합 워크북 — 인터랙티브 ================= */
+  var wbEl = stage.querySelector('.dayview[data-day="7"]');
+  wbEl.innerHTML =
+    '<section class="wb" aria-label="7일차 종합 워크북">' +
+      '<div class="wb-head"><span class="wb-badge">7일차 · 일요일 종합</span><span class="wb-title">다섯 글자 모아보기</span></div>' +
+      '<div class="wb-cards" id="wbCards"></div>' +
+      '<div class="wb-sec">' +
+        '<div class="wb-sec-h">찾기 놀이 <span class="wb-lead" id="findLead"></span></div>' +
+        '<div class="find-grid" id="findGrid"></div>' +
+        '<div class="find-foot"><span class="find-prog" id="findProg"></span><button class="mini" id="findReset" type="button">처음부터</button></div>' +
+      '</div>' +
+      '<div class="wb-sec">' +
+        '<div class="wb-sec-h">따라 쓰기 <span class="wb-lead" id="traceName"></span></div>' +
+        '<div class="trace-chips" id="traceChips"></div>' +
+        '<div class="trace-wrap"><div class="trace-ghost hj" id="traceGhost" aria-hidden="true">山</div><canvas id="traceCanvas" width="640" height="640" aria-label="따라 쓰기 칸"></canvas></div>' +
+        '<div class="trace-foot"><span class="wb-lead">손가락이나 펜으로 한자를 따라 써 보세요.</span><button class="mini" id="traceClear" type="button">지우기</button></div>' +
+      '</div>' +
+      '<p class="wb-msg" id="wbMsg" aria-live="polite"></p>' +
+    '</section>';
+
+  var wbCards = wbEl.querySelector('#wbCards');
+  var wbMsg = wbEl.querySelector('#wbMsg');
+  var findGrid = wbEl.querySelector('#findGrid');
+  var findLead = wbEl.querySelector('#findLead');
+  var findProg = wbEl.querySelector('#findProg');
+  var findReset = wbEl.querySelector('#findReset');
+  function setWbMsg(t) { wbMsg.textContent = t || ''; }
+
+  wbCards.innerHTML = DAYS.map(function (d) {
+    return '<button class="wb-card" type="button" data-day="' + d.day + '">' +
+      '<span class="wc-char hj" lang="ko-Hani">' + d.char + '</span>' +
+      '<span class="wc-read">' + (d.read || d.eum) + '</span></button>';
+  }).join('');
+  wbCards.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.wb-card') : null;
+    if (!b) return;
+    var d = dayObj(+b.getAttribute('data-day'));
+    Array.prototype.forEach.call(wbCards.querySelectorAll('.wb-card'), function (x) { x.classList.toggle('on', x === b); });
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    speak(d.word + ', ' + d.char + ', ' + d.read);
+    setWbMsg(d.word + '은 ' + d.char + ' (' + d.read + ')!');
+  });
+
+  /* 찾기 놀이: 다섯 글자(글자마다 4개씩, 20칸)에서 목표 글자 4개를 차례로 찾기 */
+  var find = { order: [2, 4, 1, 5, 3], t: 0, found: {}, done: false };
+  function seededShuffle(arr, seed) {
+    var a = arr.slice(), s = (seed >>> 0) || 1;
+    for (var i = a.length - 1; i > 0; i--) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      var j = s % (i + 1);
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function buildFindRound() {
+    find.found = {};
+    var target = dayObj(find.order[find.t]);
+    var pool = [];
+    DAYS.forEach(function (d) { for (var k = 0; k < 4; k++) pool.push(d.char); });
+    var grid = seededShuffle(pool, 7919 * (find.t + 1) + find.order[find.t] * 131);
+    findLead.textContent = '\u2018' + target.word + '(' + target.char + ')\u2019을 모두 찾아 눌러 보세요! (4개)';
+    findGrid.innerHTML = grid.map(function (ch, i) {
+      return '<button class="find-cell hj" type="button" data-i="' + i + '" data-ch="' + ch + '" lang="ko-Hani">' + ch + '</button>';
+    }).join('');
+    findProg.textContent = '찾은 개수 0 / 4';
+  }
+  findGrid.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.find-cell') : null;
+    if (!b || find.done || b.classList.contains('ok')) return;
+    var target = dayObj(find.order[find.t]);
+    if (b.getAttribute('data-ch') === target.char) {
+      b.classList.add('ok');
+      b.classList.remove('bad');
+      find.found[b.getAttribute('data-i')] = 1;
+      var n = Object.keys(find.found).length;
+      findProg.textContent = '찾은 개수 ' + n + ' / 4';
+      sound('ok'); speak(target.read);
+      try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {}
+      if (n >= 4) {
+        sound('win'); speak(target.word + ' 네 개를 다 찾았어요! 참 잘했어요!');
+        find.t++;
+        if (find.t >= find.order.length) {
+          find.done = true;
+          findLead.textContent = '다 찾았어요! 참 잘했어요! 🎉';
+          findReset.textContent = '다시 섞기';
+          setWbMsg('찾기 놀이 완성! 다섯 글자를 모두 찾았어요! 🎉');
+          if (!doneDate(7)) setDone(7, ymd(new Date()));
+          refreshAll();
+        } else {
+          setWbMsg('다 찾았어요! 다음 글자를 찾아볼까요?');
+          setTimeout(function () { if (!find.done) buildFindRound(); }, 1200);
+        }
+      }
+    } else {
+      b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
+      setTimeout(function () { b.classList.remove('bad'); }, 420);
+      sound('no');
+      setWbMsg('다른 글자예요. 다시 찾아볼까요?');
+    }
+  });
+  findReset.addEventListener('click', function () {
+    find.t = 0; find.done = false;
+    findReset.textContent = '처음부터';
+    setWbMsg('');
+    buildFindRound();
+  });
+  buildFindRound();
+
+  /* 따라 쓰기: 캔버스에 손가락·펜으로 따라 쓰기 */
+  var traceChips = wbEl.querySelector('#traceChips');
+  var traceGhost = wbEl.querySelector('#traceGhost');
+  var traceName = wbEl.querySelector('#traceName');
+  var traceCanvas = wbEl.querySelector('#traceCanvas');
+  var traceClear = wbEl.querySelector('#traceClear');
+  var tctx = traceCanvas.getContext ? traceCanvas.getContext('2d') : null;
+  var tracing = false;
+
+  traceChips.innerHTML = DAYS.map(function (d) {
+    return '<button class="trace-chip hj" type="button" data-day="' + d.day + '" lang="ko-Hani">' + d.char + '</button>';
+  }).join('');
+
+  function clearTrace() {
+    try { if (tctx) tctx.clearRect(0, 0, traceCanvas.width, traceCanvas.height); } catch (e) {}
+  }
+  function selectTrace(day) {
+    var d = dayObj(day);
+    traceGhost.textContent = d.char;
+    traceName.textContent = d.read;
+    Array.prototype.forEach.call(traceChips.querySelectorAll('.trace-chip'), function (x) {
+      x.classList.toggle('on', +x.getAttribute('data-day') === day);
+    });
+    clearTrace();
+    speak(d.read);
+  }
+  function tracePos(ev) {
+    var r = traceCanvas.getBoundingClientRect();
+    return {
+      x: (ev.clientX - r.left) * traceCanvas.width / (r.width || 1),
+      y: (ev.clientY - r.top) * traceCanvas.height / (r.height || 1)
+    };
+  }
+  traceCanvas.addEventListener('pointerdown', function (ev) {
+    if (!tctx) return;
+    ev.preventDefault();
+    tracing = true;
+    try { traceCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    var p = tracePos(ev);
+    tctx.strokeStyle = '#1F3B57'; tctx.lineWidth = 22; tctx.lineCap = 'round'; tctx.lineJoin = 'round';
+    tctx.beginPath(); tctx.moveTo(p.x, p.y); tctx.lineTo(p.x + 0.1, p.y + 0.1); tctx.stroke();
+  });
+  traceCanvas.addEventListener('pointermove', function (ev) {
+    if (!tracing || !tctx) return;
+    ev.preventDefault();
+    var p = tracePos(ev);
+    tctx.lineTo(p.x, p.y); tctx.stroke();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) {
+    traceCanvas.addEventListener(n, function () { tracing = false; });
+  });
+  traceClear.addEventListener('click', function () { clearTrace(); });
+  traceChips.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.trace-chip') : null;
+    if (b) selectTrace(+b.getAttribute('data-day'));
+  });
+  selectTrace(1);
+  window.HANJA_WB = { find: find, selectTrace: selectTrace };   /* 검증용 */
+
+  /* ================= A4 PDF 저장 · 바로 인쇄 =================
+     · PDF 저장: kids-hanja/pdfs/ 에 들어 있는 정적 PDF 파일을 그대로 내려받습니다.
+       (크롬·엣지·모바일 브라우저 모두 클릭 한 번에 바로 저장 — 청크 조립 없음)
+     · 바로 인쇄: @media print 용 A4 페이지(#printRoot, 흰 배경)를 만든 뒤
+       인쇄 창(window.print)을 엽니다 → 프린터 출력 또는 'PDF로 저장'. */
+  function setDlText(a, title, sub) {
+    var t = a.querySelector('.t'), s = a.querySelector('.s');
+    if (t) t.textContent = title;
+    if (s && sub != null) s.textContent = sub;
+  }
+
+  function dayPdfWhat(n) {
+    if (n <= LEARN) { var d = dayObj(n); return d.day + '일차 ' + d.char + ' (' + (d.read || d.eum) + ')'; }
+    return n === 6 ? '6일차 · 토요일 복습 퀴즈' : '7일차 · 일요일 종합 워크북';
+  }
+
+  function setStaticLink(a, m, title, sub) {
+    if (!m) { setDlText(a, title, ''); a.href = '#'; a.removeAttribute('download'); return; }
+    a.href = m.url;
+    a.setAttribute('download', m.file);
+    setDlText(a, title, sub + ' · 누르면 바로 저장 · ' + fmtBytes(m.bytes));
+  }
+
+  function setTodayDl() {
+    var key = 'day' + cur, m = MAN[key];
+    setStaticLink(dlToday, m, '오늘 A4 PDF 저장', m ? dayPdfWhat(cur) : '');
+  }
+
+  function setWeekDl() {
+    setStaticLink(dlWeek, MAN.week, '7일치 묶음 PDF 저장', '7쪽 한 번에');
+  }
+
+  function setNoteDl() {
+    setStaticLink(dlNote, MAN.note, '쓰기 노트 PDF 저장', '어떤 한자든 12칸');
+  }
+
+  /* 바로 인쇄용 A4 페이지(#printRoot) 만들기 */
+  function buildPrintPages(kind) {
+    var list = kind === 'week' ? [1, 2, 3, 4, 5, 6, 7] : kind === 'note' ? ['note'] : [cur];
+    printRoot.innerHTML = list.map(function (n) {
+      var inner;
+      if (n === 'note') {
+        inner = window.HANJA_renderNote();
+      } else if (n <= LEARN) {
+        var src = stage.querySelector('.dayview[data-day="' + n + '"] .poster');
+        if (src) {
+          var clone = src.cloneNode(true);
+          Array.prototype.forEach.call(clone.querySelectorAll('.seal-stamp'), function (s) { s.parentNode.removeChild(s); });
+          clone.classList.remove('stamped');
+          inner = clone.outerHTML;
+        } else {
+          inner = window.HANJA_renderPoster(dayObj(n), 'art/');
+        }
+      } else if (n === 6) {
+        inner = window.HANJA_renderQuiz();
+      } else {
+        inner = window.HANJA_renderWorkbook();
+      }
+      return '<div class="print-page">' + inner + '</div>';
+    }).join('');
+    return list.length;
+  }
+  function doPrint(kind) {
+    var m = kind === 'week' ? MAN.week : kind === 'note' ? MAN.note : MAN['day' + cur];
+    try { buildPrintPages(kind); } catch (e) {}
+    /* 인쇄 창의 'PDF로 저장' 파일 이름이 실제 파일 이름이 되게 잠깐 제목을 바꿉니다. */
+    if (m && m.file) {
+      var baseTitle = document.title;
+      var restore = function () {
+        document.title = baseTitle;
+        window.removeEventListener('afterprint', restore);
+        window.removeEventListener('focus', restore);
+      };
+      document.title = m.file.replace(/\.pdf$/i, '');
+      window.addEventListener('afterprint', restore);
+      window.addEventListener('focus', restore);
+    }
+    try { window.print(); } catch (e) {}
+  }
+  window.HANJA_BUILD_PRINT = buildPrintPages;   /* 검증용 */
+  /* 인쇄 뒤에도 #printRoot 내용은 그대로 둡니다(다음 인쇄 때 다시 만듦). 화면에서는 @media screen 으로 숨겨져 있음. */
+
+  function wirePrint(btn, kind) {
+    if (btn) btn.addEventListener('click', function () { doPrint(kind); });
+  }
+  wirePrint(document.getElementById('prToday'), 'today');
+  wirePrint(document.getElementById('prWeek'), 'week');
+  wirePrint(document.getElementById('prNote'), 'note');
+  setTodayDl();
+  setWeekDl();
+  setNoteDl();
+  /* ---------- 시작 ---------- */
+  (function init() {
+    var start = null;
+    try { start = sessionStorage.getItem('hanja.cur'); } catch (e) {}
+    if (start && +start >= 1 && +start <= TOTAL) {
+      setDay(+start);
+    } else {
+      var firstTodo = null;
+      for (var i = 0; i < DAYS.length; i++) { if (!doneDate(DAYS[i].day)) { firstTodo = DAYS[i].day; break; } }
+      setDay(firstTodo || 1);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

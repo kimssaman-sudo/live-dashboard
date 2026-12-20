@@ -1,0 +1,670 @@
+/* ==========================================================================
+   하루 한 자 — 포스터 룩 (own-look)
+
+   이 화면이 될 수 있었던 것 세 가지:
+   1) 한지 족자 — 누런 한지에 먹글씨, 나무 족자봉, 짙은 남색 끈
+      (물성: 한지·나무·먹 / 색감: 미색·먹색·쪽빛)
+   2) 초록 칠판 — 짙은 초록 칠판에 흰 분필 글씨와 노란 분필 밑줄
+      (물성: 칠판·분필 / 색감: 초록·흰색·노랑)
+   3) 하늘색 한자 교구 포스터 — 하늘색 종이 바탕에 구름 모양의 흰 박스,
+      빨간 '음' 배지와 파란 '훈' 배지, 노란 형광펜 밑줄
+      (물성: 교실 벽 포스터·구름 모양 종이 / 색감: 하늘색·흰색·빨강·파랑)
+
+   고른 룩 → 3번. 참고한 舟·沙 포스터의 구성을 그대로 살린다.
+   바탕은 하늘색(#C6ECFF → #A6DCF8), 모든 글자는 밤갈색(#3A2314) 대신
+   따뜻한 먹갈색, 테두리는 파란 선(#3B7FC4), 제목 박스는 노란 알약.
+   화면 전체도 교실 벽의 하늘색이 되고, 포스터는 그 위에 붙인 종이 한 장.
+   모든 치수는 포스터 폭 33.6em 기준의 em 이라 화면과 A4 인쇄가 같은 비율!
+   ========================================================================== */
+
+@font-face {
+  font-family: 'HanjaSerif';
+  src: url('fonts/hanja-subset.woff') format('woff');
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JuaPoster';
+  src: url('fonts/jua-subset.woff') format('woff');
+  font-style: normal;
+  font-display: swap;
+}
+
+.poster, .poster *, .poster *::before, .poster *::after { box-sizing: border-box; }
+
+.poster {
+  --ink: #3A2314;
+  --ink2: #5B3A20;
+  --sky1: #C6ECFF;
+  --sky2: #A9DEFA;
+  --sky3: #C3EBFF;
+  --paper: #FFFDF4;
+  --blue: #3B7FC4;
+  --blueD: #2A66A6;
+  --eum: #D83B4D;
+  --hun: #2E71BF;
+  --mark: #FFE24A;
+  --pill: #FFE7A0;
+  --pillL: #FFF3CE;
+  --lineO: #F4C182;
+
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85em;
+  background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 48%, var(--sky3) 100%);
+  color: var(--ink);
+  font-family: 'Jua', 'JuaPoster', 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  border-radius: 1.4em;
+  box-shadow: 0 0 0 .26em #FFFFFF, 0 0.9em 1.8em rgba(21, 75, 110, .24);
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.poster p { margin: 0; }
+.poster img { display: block; }
+.poster mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 .1em;
+  border-radius: .28em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.poster .hj {
+  font-family: 'HanjaSerif', 'Hahmlet', 'Noto Serif CJK KR', serif;
+  font-weight: 700;
+}
+
+/* ---------------- 상단 구름 박스 ---------------- */
+.cloud {
+  position: relative;
+  flex: none;
+  height: 9em;
+}
+.cloud-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cloud-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.05em;
+  padding: 0.25em 1.9em 0.15em 1.55em;
+}
+.rays {
+  position: absolute;
+  left: 0.15em;
+  top: 0.1em;
+  width: 3.2em;
+  height: 2.2em;
+  z-index: 3;
+}
+.rays i {
+  position: absolute;
+  width: 0.4em;
+  height: 1.12em;
+  border-radius: 0.3em;
+  background: #FFCE3A;
+  transform-origin: 50% 100%;
+}
+.rays i:nth-child(1) { left: 0.15em; top: 0.72em; transform: rotate(-62deg); }
+.rays i:nth-child(2) { left: 0.82em; top: 0.28em; transform: rotate(-36deg); }
+.rays i:nth-child(3) { left: 1.55em; top: 0.02em; transform: rotate(-8deg); }
+
+.hanja-big {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: 7.5em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1F0F04;
+  -webkit-text-stroke: .011em #1F0F04;
+  margin-top: -.03em;
+}
+.cloud-div {
+  flex: none;
+  width: .16em;
+  height: 4.5em;
+  border-radius: 1em;
+  background: #E7D4B3;
+}
+.badges {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .5em;
+  min-width: 0;
+}
+.brow {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+}
+.bd {
+  flex: none;
+  font-size: 1.56em;
+  width: 2.5em;
+  height: 1.56em;
+  border-radius: .64em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  line-height: 1;
+  padding-bottom: .07em;
+  letter-spacing: .04em;
+}
+.bd-eum { background: var(--eum); box-shadow: 0 .12em 0 rgba(140, 30, 45, .38); }
+.bd-hun { background: var(--hun); box-shadow: 0 .12em 0 rgba(20, 58, 110, .38); }
+.bval {
+  font-size: 2.28em;
+  line-height: 1;
+  color: #2B1808;
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+
+/* ---------------- 아이 + 말풍선 ---------------- */
+.talk {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: .35em;
+  height: 6.3em;
+  margin-top: -1.35em;
+}
+.kid {
+  flex: 0 0 5.7em;
+  height: 7em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.kid img {
+  height: 100%;
+  width: auto;
+  max-width: 6.6em;
+  object-fit: contain;
+  filter: drop-shadow(0 .16em .16em rgba(30, 80, 115, .2));
+}
+.bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-top: .5em;
+  min-height: 4.7em;
+  display: flex;
+  align-items: center;
+  padding: .42em .95em .48em 1.25em;
+  background: var(--paper);
+  border: .2em solid var(--blue);
+  border-radius: 2.6em 3.2em 3em 3.2em;
+  box-shadow: 0 .22em 0 rgba(59, 127, 196, .14);
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -.74em;
+  top: 52%;
+  width: 1.08em;
+  height: 1.08em;
+  background: var(--paper);
+  border-left: .2em solid var(--blue);
+  border-bottom: .2em solid var(--blue);
+  border-radius: 0 0 0 .16em;
+  transform: rotate(45deg);
+}
+.bubble p {
+  font-size: 1.7em;
+  line-height: 1.34;
+  word-break: keep-all;
+  color: #2B1808;
+}
+
+/* ---------------- 한자의 모양이 변해 온 과정 ---------------- */
+.evo {
+  position: relative;
+  flex: none;
+  height: 9.4em;
+  margin-top: .3em;
+  display: flex;
+  flex-direction: column;
+  padding: .55em .7em .45em;
+  background: var(--paper);
+  border: .2em solid var(--lineO);
+  border-radius: 1.5em;
+  box-shadow: 0 .22em 0 rgba(190, 120, 40, .12);
+}
+.evo-head {
+  flex: none;
+  display: flex;
+  gap: .42em;
+  height: 2.55em;
+}
+.evo-title {
+  flex: 0 0 5.95em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.16em;
+  line-height: 1.18;
+  color: #492A0B;
+  background: var(--pill);
+  border-radius: .95em;
+  letter-spacing: -.02em;
+}
+.evo-step-h {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 .12em;
+  background: var(--pillL);
+  border-radius: .95em;
+  line-height: 1.16;
+}
+.evo-step-h b {
+  font-weight: 400;
+  font-size: 1.18em;
+  color: #3F2509;
+}
+.evo-step-h small {
+  font-size: .8em;
+  color: #6B4A22;
+  white-space: nowrap;
+  letter-spacing: -.02em;
+}
+.evo-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: .28em;
+  padding-top: .28em;
+}
+.evo-art {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.evo-art svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+.evo-art.now {
+  font-size: 4.35em;
+  line-height: 1;
+  color: #1F0F04;
+  -webkit-text-stroke: .011em #1F0F04;
+}
+.evo-arrow {
+  flex: 0 0 1.45em;
+  height: auto;
+  display: block;
+}
+
+/* ---------------- 가운데 동화풍 그림 ---------------- */
+.scene {
+  position: relative;
+  flex: none;
+  height: 12.6em;
+  margin-top: .55em;
+  border-radius: 1.3em;
+  overflow: hidden;
+  border: .2em solid #FFFFFF;
+  box-shadow: 0 .25em 0 rgba(40, 100, 140, .16);
+  background: #DDF2FF;
+}
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------- 이렇게 유래했어요! ---------------- */
+.origin {
+  position: relative;
+  flex: none;
+  height: 7.8em;
+  margin-top: .55em;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .4em .85em .4em .5em;
+  background: var(--paper);
+  border: .2em solid var(--lineO);
+  border-radius: 1.5em;
+  box-shadow: 0 .22em 0 rgba(190, 120, 40, .12);
+}
+.origin-title {
+  position: relative;
+  z-index: 0;
+  flex: 0 0 5.35em;
+  height: 5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.26em;
+  line-height: 1.16;
+  color: #8A3053;
+  letter-spacing: -.02em;
+}
+.origin-title::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #FBD3E1;
+  border-radius: 50%;
+}
+.origin-title::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -.2em;
+  left: .35em;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  background: #FBD3E1;
+  box-shadow: 1.9em .55em 0 -.28em #FBD3E1;
+}
+.origin-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.13em;
+  line-height: 1.43;
+  word-break: keep-all;
+  letter-spacing: -.02em;
+  color: #33200F;
+}
+
+/* ---------------- 미니앱 전용: 오늘 배웠어요! 도장 ---------------- */
+.seal-stamp {
+  position: absolute;
+  right: .75em;
+  bottom: .65em;
+  width: 5.5em;
+  height: 5.5em;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #D83B4D;
+  background: rgba(255, 253, 244, .9);
+  border: .3em solid #D83B4D;
+  border-radius: 1.1em;
+  box-shadow: inset 0 0 0 .16em rgba(216, 59, 77, .55);
+  transform: rotate(-9deg);
+  pointer-events: none;
+  z-index: 4;
+}
+.seal-stamp b {
+  font-weight: 400;
+  font-size: 1.32em;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.seal-stamp i {
+  font-style: normal;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: .82em;
+  line-height: 1;
+  margin-top: .28em;
+  letter-spacing: 0;
+}
+.poster.stamped .seal-stamp { display: flex; }
+.seal-stamp.land { animation: sealLand .42s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes sealLand {
+  0%   { transform: rotate(-24deg) scale(2.1); opacity: 0; }
+  55%  { opacity: 1; }
+  100% { transform: rotate(-9deg) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-stamp.land { animation: none; }
+}
+
+/* ==========================================================================
+   6일차 복습 퀴즈 · 7일차 종합 워크북 — A4 인쇄용 시트
+   (인쇄 페이지 .page / .print-page 안에서 font-size: 6.25mm → 폭 33.6em × 높이 47.5em)
+   ========================================================================== */
+.sheet {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  gap: .5em;
+  padding: 1em 1.15em 1em;
+  background: linear-gradient(180deg, #C6ECFF 0%, #A9DEFA 46%, #C3EBFF 100%);
+  color: #3A2314;
+  font-family: 'Jua', 'JuaPoster', 'Pretendard', sans-serif;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  overflow: hidden;
+}
+.sheet, .sheet * { box-sizing: border-box; }
+.sheet .hj { font-family: 'HanjaSerif', 'Hahmlet', 'Noto Serif CJK KR', serif; font-weight: 700; }
+.sheet .sh-head { flex: none; display: flex; align-items: center; gap: .55em; height: 2.9em; }
+.sh-badge {
+  flex: none; display: inline-flex; align-items: center; height: 1.8em; padding: 0 .8em;
+  border-radius: 1em; background: #1F3B57; color: #FFE24A; font-size: 1.05em; white-space: nowrap;
+}
+.sh-badge.quiz { background: #C23B4E; color: #fff; }
+.sh-title { margin: 0; font-weight: 400; font-size: 2.05em; line-height: 1; color: #1D5C99; letter-spacing: -.02em; white-space: nowrap; }
+.sh-sub { font-size: 1.08em; color: #3D5D74; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-name {
+  margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: .3em;
+  font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: 1.02em; color: #3D5D74; white-space: nowrap;
+}
+.sh-name u { display: inline-block; width: 4.4em; border-bottom: .14em solid #5B87A6; text-decoration: none; }
+.qcard {
+  flex: none; display: flex; flex-direction: column; gap: .3em;
+  background: #FFFDF4; border: .2em solid #B6D8EE; border-radius: 1.15em;
+  box-shadow: 0 .2em 0 rgba(40, 100, 140, .14); padding: .5em .8em .58em;
+}
+.qcard-h { display: flex; align-items: center; gap: .45em; min-height: 1.6em; font-size: 1.2em; color: #1F4463; }
+.qnum {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.5em; height: 1.5em; border-radius: 50%; background: #1F3B57; color: #fff; font-size: .9em; line-height: 1;
+}
+.qcard-h b { color: #C24906; font-weight: 400; }
+
+/* 1. 선 잇기 */
+.match { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6em; }
+.match .col { display: flex; flex-direction: column; gap: .28em; }
+.mrow { display: flex; align-items: center; gap: .45em; height: 2.45em; }
+.mbox {
+  flex: none; width: 2.45em; height: 2.45em; border-radius: .5em; border: .13em dashed #8FB6D2;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+}
+.mbox .hj { font-size: 1.95em; line-height: 1; color: #1F0F04; }
+.mbox.pic { background: #F3FAFF; }
+.mbox.pic svg { width: 88%; height: 88%; display: block; }
+.mdot { flex: none; width: .4em; height: .4em; border-radius: 50%; background: #E0485A; }
+.mword { font-size: 1.45em; color: #2B1808; }
+
+/* 2·3. 동그라미 */
+.qrow { display: flex; align-items: center; gap: .45em; min-height: 2.45em; }
+.qdot {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.45em; height: 1.45em; border-radius: 50%; border: .1em solid #6FAED4;
+  color: #1F4463; font-size: .86em;
+}
+.qtext { flex: 1; min-width: 0; font-size: 1.22em; color: #2B1808; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qprompt { flex: none; width: 1.55em; text-align: center; font-size: 1.75em; line-height: 1; color: #1F0F04; }
+.qopts { flex: none; display: flex; gap: .4em; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.6em; height: 2.4em;
+  padding: 0 .45em; border-radius: .6em; border: .13em solid #9CC3DE; background: #fff;
+  font-size: .9em; color: #2B1808;
+}
+.pill .hj { font-size: 1.95em; line-height: 1; }
+.pill.txt { height: 2em; padding: 0 .6em; font-size: 1.16em; white-space: nowrap; }
+
+/* 7일차 종합 워크북 */
+.trow { display: flex; align-items: center; gap: .5em; }
+.trow + .trow { margin-top: .18em; }
+.tmeta { flex: none; width: 6.6em; display: flex; align-items: center; gap: .35em; }
+.tchar { flex: none; width: 1em; text-align: center; font-size: 2.1em; line-height: 1; color: #1F0F04; }
+.tread { font-size: 1.05em; color: #24465E; white-space: nowrap; }
+.tcells { flex: 1; display: flex; justify-content: space-between; gap: .3em; }
+.tcell {
+  position: relative; flex: none; width: 2.95em; height: 2.95em; border: .12em solid #9CC3DE; border-radius: .3em;
+  background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.tcell::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .06em dashed #F2B8B8; }
+.tcell::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: .06em dashed #F2B8B8; }
+.tcell span { position: relative; z-index: 1; font-size: 2.05em; line-height: 1; color: #3A2314; opacity: .22; }
+.find-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3em; }
+.fcell {
+  height: 2.62em; border-radius: .4em; background: #fff; border: .12em solid #9CC3DE;
+  display: flex; align-items: center; justify-content: center;
+}
+.fcell .hj { font-size: 1.95em; line-height: 1; color: #1F0F04; }
+.praise {
+  flex: none; display: flex; align-items: center; gap: .8em; height: 3.9em; padding: .5em .95em;
+  background: #FFFDF4; border: .2em solid #F4C182; border-radius: 1.15em; box-shadow: 0 .2em 0 rgba(190, 120, 40, .12);
+}
+.praise-msg { font-size: 1.42em; color: #C23B4E; white-space: nowrap; }
+.stars { display: flex; gap: .2em; }
+.stars svg { width: 1.65em; height: 1.65em; display: block; }
+.praise-line {
+  margin-left: auto; display: inline-flex; align-items: center; gap: .3em;
+  font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: .95em; color: #3D5D74; white-space: nowrap;
+}
+.praise-line u { display: inline-block; width: 4.2em; border-bottom: .14em solid #5B87A6; text-decoration: none; }
+
+/* ==========================================================================
+   오늘의 한자 쓰기 노트 — A4 만능 템플릿 (.sheet 클래스를 그대로 씀)
+   상단: 날짜·이름 + 오늘의 한자 큰 칸(십자 점선) + 뜻/음 + 별점 + 메모
+   본문: 4칸 × 3줄 = 12개의 큼직한 십자 점선 연습 칸
+   ========================================================================== */
+.sheet-note .note-top { gap: .4em; padding: .55em .8em .6em; }
+.sheet-note .note-meta { flex: none; display: flex; align-items: center; gap: .8em; height: 2.4em; }
+.sheet-note .note-h { font-family: 'Jua', 'JuaPoster', sans-serif; font-weight: 400; font-size: 1.6em; line-height: 1; color: #1D5C99; letter-spacing: -.02em; white-space: nowrap; }
+.sheet-note .note-field {
+  display: inline-flex; align-items: flex-end; gap: .3em;
+  font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: 1.02em; color: #3D5D74; white-space: nowrap;
+}
+.sheet-note .note-field:first-of-type { margin-left: auto; }
+.sheet-note .note-field b { font-weight: 700; }
+.sheet-note .note-field u { display: inline-block; border-bottom: .14em solid #5B87A6; text-decoration: none; }
+.sheet-note .note-field .u-date { width: 6.4em; }
+.sheet-note .note-field .u-name { width: 4.8em; }
+.sheet-note .note-main { flex: none; display: flex; align-items: stretch; gap: .8em; }
+.sheet-note .nbig {
+  position: relative; flex: none; width: 10.8em; height: 10.8em;
+  border: .16em solid #8FBBDA; border-radius: .7em; background: #FFFFFF; overflow: hidden;
+}
+.sheet-note .nbig::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .07em dashed #F2B8B8; }
+.sheet-note .nbig::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: .07em dashed #F2B8B8; }
+.sheet-note .note-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3em; }
+.sheet-note .ns-row { flex: none; display: flex; align-items: center; gap: .5em; height: 2.4em; }
+.sheet-note .ns-bd {
+  flex: none; width: 2.5em; height: 2em; border-radius: .6em; display: inline-flex; align-items: center; justify-content: center;
+  color: #FFFFFF; font-size: 1.05em; line-height: 1; letter-spacing: .04em;
+}
+.sheet-note .ns-bd.hun { background: #2E71BF; }
+.sheet-note .ns-bd.eum { background: #D83B4D; }
+.sheet-note .ns-line { flex: 1; align-self: flex-end; height: 1.9em; border-bottom: .13em solid #8FBBDA; }
+.sheet-note .ns-star { height: 2.2em; }
+.sheet-note .ns-lab { font-family: 'Jua', 'JuaPoster', sans-serif; font-size: 1.15em; color: #1F4463; white-space: nowrap; }
+.sheet-note .ns-star .stars { margin-left: auto; }
+.sheet-note .nmemo {
+  position: relative; flex: 1; min-height: 0; border: .13em dashed #9CC3DE; border-radius: .7em;
+  padding: .45em .6em .3em;
+}
+.sheet-note .nmemo-lab {
+  position: absolute; top: -.72em; left: .7em; padding: 0 .3em; background: #FFFFFF;
+  font-family: 'Jua', 'JuaPoster', sans-serif; font-size: .95em; line-height: 1.45; color: #3D5D74; white-space: nowrap;
+}
+.sheet-note .nmemo-lines { display: flex; flex-direction: column; justify-content: space-evenly; height: 100%; }
+.sheet-note .nmemo-lines i { display: block; border-top: .08em dashed #C7DCEB; }
+.sheet-note .note-prac { flex: 1; min-height: 0; gap: .3em; }
+.sheet-note .ngrid {
+  flex: 1; min-height: 0; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: .42em;
+}
+.sheet-note .ncell {
+  position: relative; border: .15em solid #9CC3DE; border-radius: .5em; background: #FFFFFF; overflow: hidden;
+}
+.sheet-note .ncell::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .07em dashed #F2B8B8; }
+.sheet-note .ncell::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: .07em dashed #F2B8B8; }
+
+/* ==========================================================================
+   흰 배경 인쇄용(A4) — 인쇄 페이지 안의 포스터·시트만 바꾼다.
+   - 대상: print.html 의 `.page`, 미니앱 PC 인쇄 `#printRoot` 의 `.print-page`
+   - 페이지 바깥 배경은 순수 흰색(#FFFFFF). 넓은 면적의 색 채우기는 없애고
+     안쪽 카드·제목 알약·유래 제목은 흰 바탕 + 옅은 테두리(inset ring)로,
+     배지·점·화살표·형광펜 같은 포인트 컬러만 남겨 잉크를 아낀다.
+   - 화면의 미니앱 포스터(하늘색 룩)는 그대로 둔다.
+   ========================================================================== */
+
+/* --- 1~5일차 포스터 --- */
+.page .poster, .print-page .poster {
+  --paper: #FFFFFF;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+/* 구름 제목 박스: 크림색 채움 → 흰 채움 + 파란 선 */
+.page .poster .cloud-shape path, .print-page .poster .cloud-shape path { fill: #FFFFFF; }
+/* 말풍선 tail 은 --paper(흰색)를 그대로 쓴다 */
+/* 변천사 카드: 노란 알약 채움 → 흰 바탕 + 옅은 노랑 테두리 */
+.page .poster .evo-title, .print-page .poster .evo-title {
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 .14em #F0BE6A;
+}
+.page .poster .evo-step-h, .print-page .poster .evo-step-h {
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 .1em #F3D3A2;
+}
+/* 동화풍 그림 테두리: 흰 테두리는 흰 바탕에서 사라지므로 옅은 하늘 선 */
+.page .poster .scene, .print-page .poster .scene {
+  border-color: #B6D8EE;
+  box-shadow: 0 .22em 0 rgba(40, 100, 140, .12);
+}
+/* '이렇게 유래했어요!' 분홍 얼룩 → 흰 타원 + 분홍 선 */
+.page .poster .origin-title::before, .print-page .poster .origin-title::before {
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 .15em #F1AFC5;
+}
+.page .poster .origin-title::after, .print-page .poster .origin-title::after { display: none; }
+/* 노란 형광펜: 꽉 찬 채움 대신 글자 아래쪽만 긋는 굵은 밑줄로 */
+.page .poster mark, .print-page .poster mark {
+  background: linear-gradient(180deg, transparent 54%, #FFE785 54%, #FFE785 96%, transparent 96%);
+}
+
+/* --- 6일차 복습 퀴즈 · 7일차 종합 워크북 시트 --- */
+.page .sheet, .print-page .sheet { background: #FFFFFF; }
+.page .sheet .qcard, .print-page .sheet .qcard,
+.page .sheet .praise, .print-page .sheet .praise { background: #FFFFFF; }
+.page .sheet .mbox.pic, .print-page .sheet .mbox.pic { background: #FFFFFF; }
+
